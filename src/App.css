@@ -1119,6 +1119,8 @@ button.nav-brand {
   flex-grow: 1; /* Instructs the body container to expand dynamically to ensure equal heights */
   padding: 1.5rem 1.25rem 1.35rem; /* Slightly pulled in side padding for narrow columns */
 }
+.motion-grid .motion-block:nth-child(1) .motion-block__media { background-size: cover; }
+.motion-grid .motion-block:nth-child(4) .motion-block__media { background-size: cover; }
 
 .motion-block__tag {
   display: inline-block;
