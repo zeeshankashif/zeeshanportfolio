@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './App.css';
 import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
 import { useMotionValue, useSpring } from 'framer-motion';
@@ -402,7 +402,7 @@ function GradingSection() {
   );
 }
 
-function AboutSection() {
+function AboutSection({ onOpenCv }) {
   const [ref, active] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
   
   const isFreelancer = typeof window !== 'undefined' && 
@@ -458,7 +458,7 @@ function AboutSection() {
           )}
           
           <a href="https://www.linkedin.com/in/zeeshankashif-linked-in" target="_blank" rel="noopener noreferrer" className="pill pill--ghost">LinkedIn</a>
-          <a className="pill pill--ghost" href="cv.avif" target="_blank" rel="noopener noreferrer">View CV</a>
+          <button type="button" className="pill pill--ghost" onClick={onOpenCv}>View CV</button>
         </div>
       </div>
       <footer className="site-footer">
@@ -469,6 +469,119 @@ function AboutSection() {
   );
 } 
 
+/* ------------------------------------------------------------
+   Custom scrollbar (desktop only — CSS hides it on touch/mobile).
+   Replaces the native bar so locking scroll (CV popup) can't
+   shift the layout. Colour follows the theme via App.css.
+------------------------------------------------------------ */
+function CustomScrollbar() {
+  const trackRef = useRef(null);
+  const thumbRef = useRef(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const thumb = thumbRef.current;
+    if (!track || !thumb) return;
+
+    const MIN_THUMB = 40;
+    let raf = 0;
+    let drag = null;
+
+    const metrics = () => {
+      const doc = document.documentElement;
+      const viewH = doc.clientHeight;
+      const scrollable = doc.scrollHeight - viewH;
+      const trackH = track.clientHeight;
+      const thumbH = Math.max(MIN_THUMB, (viewH / doc.scrollHeight) * trackH);
+      return { scrollable, trackH, thumbH, maxTop: trackH - thumbH };
+    };
+
+    const update = () => {
+      raf = 0;
+      const { scrollable, thumbH, maxTop } = metrics();
+      if (scrollable <= 0) {
+        track.style.opacity = '0';
+        track.style.pointerEvents = 'none';
+        return;
+      }
+      track.style.opacity = '';
+      track.style.pointerEvents = '';
+      const top = (window.scrollY / scrollable) * maxTop;
+      thumb.style.height = `${thumbH}px`;
+      thumb.style.transform = `translate3d(0, ${top}px, 0)`;
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    const scrollToY = (y) => window.scrollTo({ top: y, behavior: 'instant' });
+
+    // Drag the thumb
+    const onThumbDown = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      drag = { startY: e.clientY, startScroll: window.scrollY };
+      thumb.setPointerCapture(e.pointerId);
+      thumb.classList.add('is-dragging');
+    };
+    const onThumbMove = (e) => {
+      if (!drag) return;
+      const { scrollable, maxTop } = metrics();
+      if (maxTop <= 0) return;
+      const delta = (e.clientY - drag.startY) / maxTop;
+      scrollToY(drag.startScroll + delta * scrollable);
+    };
+    const onThumbUp = (e) => {
+      drag = null;
+      thumb.classList.remove('is-dragging');
+      if (thumb.hasPointerCapture(e.pointerId)) thumb.releasePointerCapture(e.pointerId);
+    };
+
+    // Click the empty track to jump there
+    const onTrackDown = (e) => {
+      if (e.target !== track) return;
+      const { scrollable, thumbH, maxTop } = metrics();
+      if (maxTop <= 0) return;
+      const rect = track.getBoundingClientRect();
+      const top = Math.min(Math.max(e.clientY - rect.top - thumbH / 2, 0), maxTop);
+      scrollToY((top / maxTop) * scrollable);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    thumb.addEventListener('pointerdown', onThumbDown);
+    thumb.addEventListener('pointermove', onThumbMove);
+    thumb.addEventListener('pointerup', onThumbUp);
+    thumb.addEventListener('pointercancel', onThumbUp);
+    track.addEventListener('pointerdown', onTrackDown);
+
+    // Page height changes as images/sections load
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    ro.observe(document.documentElement);
+    update();
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      thumb.removeEventListener('pointerdown', onThumbDown);
+      thumb.removeEventListener('pointermove', onThumbMove);
+      thumb.removeEventListener('pointerup', onThumbUp);
+      thumb.removeEventListener('pointercancel', onThumbUp);
+      track.removeEventListener('pointerdown', onTrackDown);
+    };
+  }, []);
+
+  return (
+    <div className="custom-scrollbar" ref={trackRef} aria-hidden="true">
+      <div className="custom-scrollbar__thumb" ref={thumbRef} />
+    </div>
+  );
+}
+
 function App() {
 
   
@@ -477,6 +590,24 @@ function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+
+  // CV popup state (open + closing, so the exit animation can play)
+  const [isCvOpen, setIsCvOpen] = useState(false);
+  const [isCvClosing, setIsCvClosing] = useState(false);
+  const cvClosingRef = useRef(false);
+
+  // Plays the ease-out fade, THEN unmounts the overlay.
+  // The 300ms must match `cv-overlay-fade-out` duration in App.css.
+  const closeCv = useCallback(() => {
+    if (cvClosingRef.current) return; // ignore repeat clicks while closing
+    cvClosingRef.current = true;
+    setIsCvClosing(true);
+    setTimeout(() => {
+      setIsCvOpen(false);
+      setIsCvClosing(false);
+      cvClosingRef.current = false;
+    }, 300);
+  }, []);
 
   const maskContainerRef = useRef(null);
   const [isHeroHovered, setIsHeroHovered] = useState(false);
@@ -570,6 +701,21 @@ function App() {
     maskSizeValue.set(isHeroHovered ? 260 : 0);
   }, [isHeroHovered, maskSizeValue]);
 
+  // CV popup: lock page scroll while it's open, close on Escape (with animation)
+  useEffect(() => {
+    if (!isCvOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') closeCv();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCvOpen, closeCv]);
+
   useEffect(() => {
     const updateHeroMask = () => {
       const size = smoothSize.get();
@@ -625,6 +771,7 @@ function App() {
     >
       <div className="page" data-theme={theme} style={{ overflowX: 'hidden', width: '100%' }}>
         <LiquidBackdrop />
+        <CustomScrollbar />
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
           <div className={`app-entrance-wrapper ${(heroActive && heroImageLoaded) ? 'entrance-ready' : 'entrance-loading'}`} style={{ width: '100%' }}>
@@ -665,7 +812,7 @@ function App() {
                     <button type="button" className="pill pill--solid" onClick={() => scrollToId('projects')}>Projects</button>
 
                     <a href="https://www.linkedin.com/in/zeeshankashif-linked-in" target="_blank" rel="noopener noreferrer" className="pill pill--ghost">LinkedIn</a> 
-                    <a className="pill pill--ghost" href="cv.avif" target="_blank" rel="noopener noreferrer">View CV</a>
+                    <button type="button" className="pill pill--ghost" onClick={() => setIsCvOpen(true)}>View CV</button>
                    
                     {!isMobile && (<p className="pill pill--solidd">HOVER ON THE PHOTO TO ILLUMINATE MY DREAM !</p>)}
                   </div>
@@ -681,9 +828,36 @@ function App() {
             <MAKSection />
             <GradingSection />
             <div className="section-divider" aria-hidden="true" />
-            <AboutSection />
+            <AboutSection onOpenCv={() => setIsCvOpen(true)} />
           </div>
         </main>
+
+        {isCvOpen && (
+          <div
+            className={`cv-overlay ${isCvClosing ? 'is-closing' : ''}`}
+            data-lenis-prevent
+            role="dialog"
+            aria-modal="true"
+            aria-label="CV preview"
+            onClick={closeCv}
+          >
+            <div className="cv-overlay__panel" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="cv-overlay__close"
+                aria-label="Close CV"
+                onClick={closeCv}
+              >
+                ✕
+              </button>
+              <img
+                src={`${process.env.PUBLIC_URL}/cv.avif`}
+                alt="Zeeshan Kashif CV"
+                className="cv-overlay__image"
+              />
+            </div>
+          </div>
+        )}
       </div>
     </ReactLenis>
   );

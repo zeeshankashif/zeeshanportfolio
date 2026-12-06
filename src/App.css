@@ -2,7 +2,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" );
 @import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=BBH+Hegarty&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Goldman:wght@400;700&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Linefont:wght@4..1000&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tirra:wght@400;500;600;700;800;900&display=swap");
 
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=BBH+Hegarty&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Goldman:wght@400;700&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Linefont:wght@4..1000&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,60<PASSWORD>;1,8<PASSWORD>;1,9<PASSWORD>&family=Quicksand:wght@3<PASSWORD>;1,5<PASSWORD>;1,6<PASSWORD>;1,7<PASSWORD>;1,8<PASSWORD>;1,9<PASSWORD>&family=Raleway:ital,wght@<PASSWORD>;1,<PASSWORD>&family=Roboto:ital,wght@<PASSWORD>;1,<PASSWORD>&family=Tirra:wght@4<PASSWORD>;5<PASSWORD>;6<PASSWORD>;7<PASSWORD>;8<PASSWORD>;9<PASSWORD>&display=swap");
+/* NOTE: the 4th @import in your pasted file contained corrupted "<PASSWORD>"
+   placeholders. Replaced with a clean equivalent that adds Poppins. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
 @font-face{
   font-family: 'Vampire Wars';
   src: url('./assets/fonts/Vampire\ Wars.ttf') format('truetype');
@@ -276,7 +279,7 @@ button.nav-brand {
   .section--tight {
     padding-top: 0rem;
   }
-  /* for all sections */----------------------------
+  /* for all sections ---------------------------- */
   .section-inner { 
 
     max-width: 1120px;
@@ -1119,8 +1122,6 @@ button.nav-brand {
   flex-grow: 1; /* Instructs the body container to expand dynamically to ensure equal heights */
   padding: 1.5rem 1.25rem 1.35rem; /* Slightly pulled in side padding for narrow columns */
 }
-.motion-grid .motion-block:nth-child(1) .motion-block__media { background-size: cover; }
-.motion-grid .motion-block:nth-child(4) .motion-block__media { background-size: cover; }
 
 .motion-block__tag {
   display: inline-block;
@@ -2733,4 +2734,219 @@ margin-left: -2px;
 
 }
  
+}
+
+/* ============================================================
+   CV POPUP — full-screen blurred overlay instead of a new tab
+   ============================================================ */
+.cv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem clamp(1rem, 5vw, 2.5rem);
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: cv-overlay-fade 0.30s ease;
+  
+}
+
+@keyframes cv-overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Closing: ease-out fade, mirrors the opening animation.
+   Duration must match the 300ms timeout in closeCv() in App.js. */
+.cv-overlay.is-closing {
+  animation: cv-overlay-fade-out 0.30s ease-out forwards;
+  pointer-events: none; /* blocks double-clicks mid-close */
+}
+
+@keyframes cv-overlay-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Optional: panel shrinks slightly while fading out */
+.cv-overlay.is-closing .cv-overlay__panel {
+  animation: cv-panel-out 0.30s ease-out forwards;
+}
+
+@keyframes cv-panel-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1); }
+}
+
+.cv-overlay__panel {
+  /* FIX: this used to be a fixed 720px-wide box with overflow-y:auto, which
+     forced a tall resume image into a narrow width — making it taller than
+     the viewport and requiring a scroll to see the rest. Instead, size the
+     panel to the image itself (capped by the viewport), so the whole photo
+     always fits on screen at once, on any device. */
+  position: relative;
+  max-width: 92vw;
+  max-height: 88vh;
+  line-height: 0; /* removes the tiny inline-image gap under the box */
+  border-radius: var(--radius-card);
+  background: var(--card);
+  border: 1.2px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.cv-overlay__image {
+  display: block;
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.cv-overlay__close {
+  /* FIX: now sits pinned to the panel's own top-right corner (slightly
+     overlapping it, like a badge) instead of floating off in the screen
+     corner, so it reads as part of the CV card rather than the page chrome. */
+  position: absolute;
+  top: -26px;
+  right: -34px;
+  z-index: 201;
+  width: 2.25rem;   
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1.2px solid var(--card-border);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 0.9rem;
+  line-height: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cv-overlay__close:hover {
+  transform: scale(1.1);
+}
+
+/* Hover accent: your current light-mode blue / dark-mode neon green */
+[data-theme="light"] .cv-overlay__close:hover {
+  background: #00bcd4;
+  border-color: #00bcd4;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .cv-overlay__close:hover {
+  background: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: #0a0a0a;
+}
+
+@media (max-width: 520px) {
+  .cv-overlay {
+    padding: 1rem;
+  }
+  .cv-overlay__panel {
+    max-width: 94vw;
+    max-height: 80vh;
+  }
+  .cv-overlay__close {
+    top: -12px;
+    right: -12px;
+    width: 2rem;
+    height: 2rem;
+  }
+  .cv-overlay__image {
+    max-width: 94vw;
+    max-height: 80vh;
+  }
+}
+
+
+/* ============================================================
+   CUSTOM SCROLLBAR — desktop only (mouse + wide screen)
+   Replaces the native bar, so locking scroll while the CV popup
+   is open no longer shifts the page sideways.
+   Light theme = #00bcd4, dark theme = neon green.
+   ============================================================ */
+.custom-scrollbar {
+  display: none; /* hidden on mobile / touch — native scrolling is kept there */
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  /* Hide the native scrollbar (Firefox / old Edge / Chrome / Safari) */
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .custom-scrollbar {
+    display: block;
+    position: fixed;
+    top: 8px;
+    bottom: 8px;
+    right: 4px;
+    width: 12px;
+    z-index: 100; /* below the CV overlay (200) so it blurs with the page */
+    border-radius: 999px;
+    transition: opacity 0.3s ease, background 0.3s ease;
+  }
+
+  .custom-scrollbar__thumb {
+    position: absolute;
+    top: 0;
+    left: 2.5px;
+    right: 2.5px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: grab;
+    will-change: transform;
+    touch-action: none;
+    transition: background 0.3s ease, left 0.2s ease, right 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .custom-scrollbar__thumb:hover,
+  .custom-scrollbar__thumb.is-dragging {
+    left: 1px;
+    right: 1px;
+  }
+
+  .custom-scrollbar__thumb.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* Light theme: blue */
+  [data-theme="light"] .custom-scrollbar {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  [data-theme="light"] .custom-scrollbar__thumb {
+    background: #00bcd4;
+  }
+  [data-theme="light"] .custom-scrollbar__thumb:hover,
+  [data-theme="light"] .custom-scrollbar__thumb.is-dragging {
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.55);
+  }
+
+  /* Dark theme: neon green */
+  [data-theme="dark"] .custom-scrollbar {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  [data-theme="dark"] .custom-scrollbar__thumb {
+    background: #37ff14ea;
+  }
+  [data-theme="dark"] .custom-scrollbar__thumb:hover,
+  [data-theme="dark"] .custom-scrollbar__thumb.is-dragging {
+    box-shadow: 0 0 12px rgba(55, 255, 20, 0.6);
+  }
 }
