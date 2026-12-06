@@ -756,11 +756,16 @@ button.nav-brand {
    WORK SECTION — Card grid, work cards, lift animation
    ============================================================ */
   /* —— Work / projects cards —— */
+  /* FIX: was `display:flex` with a `flex-basis: calc(34% - 24px)` hack on the
+     children (see .grading-card below). That math sits right on the edge of
+     100% width, so on a lot of screens (different DPI/zoom/rounding) the 3rd
+     card would get pushed to a new line, showing 2-per-row instead of 3.
+     A real CSS grid with 3 equal fr columns can never miscount like that. */
   .card-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  align-items: flex-start; /* CRITICAL: prevents cards from stretching vertically */
+  align-items: start; /* CRITICAL: prevents cards from stretching vertically */
 }
 
   /* Update your existing .work-card / .lift */
@@ -1023,6 +1028,27 @@ button.nav-brand {
     box-shadow 0.45s ease;
 }
 
+/* FIX: the card above had a FIXED min-height (320px) but a FLUID width (it's
+   1/4 of a grid row that only ever has a fixed max-width above ~1216px of
+   viewport). Below that, or on any screen whose CSS-pixel viewport isn't
+   exactly the same as yours, the card's own width:height ratio drifted —
+   which is what made the nth-child background-size percentages below frame
+   the images differently (and, combined with no explicit `no-repeat`,
+   sometimes left a gap that tiled). Locking the card to the exact ratio it
+   has at your own 1120px/4-column reference layout (271.6px : 320px) makes
+   every image scale as one proportional unit, so the crop you see in your
+   screenshots is reproduced identically at any viewport width. Scoped to
+   .motion-grid only (not .mak-grid, which already uses background-size:
+   cover and has different, wider proportions) and to desktop/tablet widths
+   only, so mobile's own min-height override (below, in the 767px block)
+   keeps working exactly as before. */
+@media (min-width: 768px) {
+  .motion-grid .motion-block {
+    aspect-ratio: 271.6 / 320;
+    min-height: 0;
+  }
+}
+
 .motion-block:focus-visible {
   outline: 3px solid rgba(24, 24, 24, 0.85);
   outline-offset: 3px;
@@ -1033,6 +1059,11 @@ button.nav-brand {
   inset: 0;
   background-size: cover;
   background-position: center 60%;
+  background-repeat: no-repeat; /* FIX: nth-child overrides below swap in
+    width-only percentage sizes (100%, 139%, "auto 100%") instead of `cover`,
+    which don't guarantee the image covers the box — so when the box's
+    proportions weren't exactly what the image was tuned for, the leftover
+    gap tiled the image instead of just leaving a blank edge. */
   transform: scale(1);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
@@ -1247,10 +1278,9 @@ button.nav-brand {
   }
 
 /* 1. The Container: Remove padding so the card is the EXACT size of the photo */
+/* FIX: width is now handled entirely by .card-grid's 3-column grid above, so
+   this no longer needs (or fights with) its own flex-basis/max-width. */
 .grading-card {
- 
-  flex: 1 1 calc(34% - 24px); /* 2 cards per row, but they grow/shrink */
-  max-width: calc(34% - 24px);
   padding: 0 !important;
   overflow: hidden;
   position: relative;
