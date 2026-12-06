@@ -2841,11 +2841,15 @@ margin-left: -2px;
   border-color: #00bcd4;
   color: #ffffff;
 }
-
+[data-theme="dark"] .cv-overlay__close{
+  background: #f1f1f1;
+  border-color: #929292;
+  color: #181818;
+}
 [data-theme="dark"] .cv-overlay__close:hover {
   background: var(--btn-solid-bg);
   border-color: var(--btn-solid-bg);
-  color: #0a0a0a;
+  color: #ffffff;
 }
 
 @media (max-width: 520px) {
@@ -2949,5 +2953,11 @@ margin-left: -2px;
   [data-theme="dark"] .custom-scrollbar__thumb:hover,
   [data-theme="dark"] .custom-scrollbar__thumb.is-dragging {
     box-shadow: 0 0 12px rgba(55, 255, 20, 0.6);
+  }
+}
+/* CV close button: no cursor on mobile (same as your other mobile elements) */
+@media (max-width: 768px) {
+  .cv-overlay__close {
+    cursor: none;
   }
 }
