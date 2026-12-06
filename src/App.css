@@ -1031,6 +1031,7 @@ button.nav-brand {
     box-shadow 0.45s ease;
 }
 
+
 /* FIX: the card above had a FIXED min-height (320px) but a FLUID width (it's
    1/4 of a grid row that only ever has a fixed max-width above ~1216px of
    viewport). Below that, or on any screen whose CSS-pixel viewport isn't
@@ -1074,13 +1075,13 @@ button.nav-brand {
 }
 
   .motion-grid .motion-block:nth-child(1) .motion-block__media {
-    background-position: 100%;
-    background-size: 100%;
+    background-position: cover;
+    background-size: cover;
     }
   
 .motion-grid .motion-block:nth-child(2) .motion-block__media {
-  background-size: auto 100%;
-  background-position: 100% center;
+  background-size: cover;
+  background-position: cover;
   filter: brightness(2.5) contrast(1) saturate(1.35);
 }
   
@@ -1093,8 +1094,8 @@ button.nav-brand {
   }
   
   .motion-grid .motion-block:nth-child(4) .motion-block__media {
-    background-position: 100%;
-    background-size: 100%;
+    background-position: cover;
+    background-size: cover;
       filter: brightness(1.1) contrast(1) saturate(1) ;  
 
 
@@ -2897,7 +2898,7 @@ margin-left: -2px;
     top: 8px;
     bottom: 8px;
     right: 4px;
-    width: 12px;
+    width: 14px;
     z-index: 100; /* below the CV overlay (200) so it blurs with the page */
     border-radius: 999px;
     transition: opacity 0.3s ease, background 0.3s ease;
@@ -2905,9 +2906,9 @@ margin-left: -2px;
 
   .custom-scrollbar__thumb {
     position: absolute;
-    top: 0;
-    left: 2.5px;
-    right: 2.5px;
+    top: 3px;
+    left: 3px;
+    right: 3px;
     min-height: 40px;
     border-radius: 999px;
     cursor: grab;
