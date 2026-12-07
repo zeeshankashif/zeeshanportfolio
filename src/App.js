@@ -590,6 +590,18 @@ function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+  // Becomes true only once the blur/opacity reveal transition has actually
+  // finished playing, so we can strip filter/transform/will-change and hand
+  // the hero buttons back as plain, un-composited elements (see App.css).
+  const [entranceSettled, setEntranceSettled] = useState(false);
+  const heroReady = heroActive && heroImageLoaded;
+
+  // If the hero ever goes back to "loading" (e.g. useRepeatableIntersect
+  // replays it), drop the settled flag so it can properly re-settle once
+  // the next reveal finishes.
+  useEffect(() => {
+    if (!heroReady) setEntranceSettled(false);
+  }, [heroReady]);
 
   // CV popup state (open + closing, so the exit animation can play)
   const [isCvOpen, setIsCvOpen] = useState(false);
@@ -647,8 +659,12 @@ function App() {
       `${publicPath}/zexan.avif`
     ];
 
-    const phaseTwoAssets = [
+    const cvAsset = `${publicPath}/cv.avif`;
+
+    const restOfPhotoAssets = [
       ...PROJECTS.map(p => p.image),
+      ...MOTION.map(p => p.image),
+      ...MAK.map(p => p.image),
       ...COLOR_GRADING.flatMap(item => [
         `${publicPath}/${item.before}`,
         `${publicPath}/${item.after}`
@@ -679,9 +695,13 @@ function App() {
       }
     };
 
+    // Phase 1: hero photos load in parallel, at full priority, with nothing else competing for bandwidth.
     Promise.all(coreHeroAssets.map(url => preloadSingleImage(url)))
       .then(async () => {
-        await executeQueueBatches(phaseTwoAssets, 6); 
+        // Phase 2: the instant the hero is ready to reveal, grab the CV quickly, before anything else.
+        await preloadSingleImage(cvAsset);
+        // Phase 3: everything else — projects, motion, MAK, and grading — streams in after that.
+        await executeQueueBatches(restOfPhotoAssets, 6);
       });
 
     const handleBeforeInstall = (e) => {
@@ -774,7 +794,17 @@ function App() {
         <CustomScrollbar />
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
-          <div className={`app-entrance-wrapper ${(heroActive && heroImageLoaded) ? 'entrance-ready' : 'entrance-loading'}`} style={{ width: '100%' }}>
+          <div
+            className={`app-entrance-wrapper ${heroReady ? 'entrance-ready' : 'entrance-loading'} ${entranceSettled ? 'entrance-settled' : ''}`}
+            style={{ width: '100%' }}
+            onTransitionEnd={(e) => {
+              // Only react to the wrapper's own transition (not a bubbled
+              // one from a button/child), and only once it's done.
+              if (e.target === e.currentTarget && e.propertyName === 'filter' && heroReady) {
+                setEntranceSettled(true);
+              }
+            }}
+          >
             {installPrompt && (
               <div className="install-banner mobile-only-install">
                 <span>Install App for a better experience !</span>
@@ -786,7 +816,7 @@ function App() {
             )}
 
             <section id="home" className="hero" ref={heroRef}>
-              <div className={`hero-inner reveal ${(heroActive && heroImageLoaded) ? 'reveal--in' : ''}`}>
+              <div className={`hero-inner reveal ${heroReady ? 'reveal--in' : ''}`}>
                 <div ref={maskContainerRef} onMouseMove={handleHeroMouseMove} onMouseEnter={() => setIsHeroHovered(true)} onMouseLeave={() => setIsHeroHovered(false)} className="hero-visual" style={{ position: 'relative' }}>
                   <div className="hero-avatar-frame">
                     <div style={{ position: 'absolute', inset: 0, opacity: 1, zIndex: 1, transition: 'opacity 0.7s ease' }}>

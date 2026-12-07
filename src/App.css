@@ -2763,7 +2763,7 @@ margin-left: -2px;
 /* Closing: ease-out fade, mirrors the opening animation.
    Duration must match the 300ms timeout in closeCv() in App.js. */
 .cv-overlay.is-closing {
-  animation: cv-overlay-fade-out 0.30s ease-out forwards;
+  animation: cv-overlay-fade-out 0.2s ease-out forwards;
   pointer-events: none; /* blocks double-clicks mid-close */
 }
 
