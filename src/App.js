@@ -87,6 +87,33 @@ function LiquidBackdrop() {
   );
 }
 
+// Placeholder shown in place of the hero while the real hero (avatar image +
+// copy) is still loading. Lives OUTSIDE app-entrance-wrapper on purpose: that
+// wrapper is opacity:0 while loading, so anything inside it stays invisible —
+// this sits on top of it instead and fades itself out once heroReady flips.
+function HeroSkeleton({ hidden }) {
+  return (
+    <div className={`hero hero-skeleton ${hidden ? 'hero-skeleton--hidden' : ''}`} aria-hidden="true">
+      <div className="hero-inner">
+        <div className="hero-visual">
+          <div className="hero-avatar-frame skeleton-shimmer" />
+        </div>
+        <div className="hero-copy">
+          <span className="skeleton-shimmer skeleton-line skeleton-line--eyebrow" />
+          <span className="skeleton-shimmer skeleton-line skeleton-line--title-a" />
+          <span className="skeleton-shimmer skeleton-line skeleton-line--title-b" />
+          <span className="skeleton-shimmer skeleton-line skeleton-line--sub" />
+          <div className="hero-ctas">
+            <span className="skeleton-shimmer skeleton-pill" />
+            <span className="skeleton-shimmer skeleton-pill" />
+            <span className="skeleton-shimmer skeleton-pill skeleton-pill--wide" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Navbar({ theme, onToggleTheme }) {
   return (
     <header className="nav-shell">
@@ -794,6 +821,7 @@ function App() {
         <CustomScrollbar />
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
+          <HeroSkeleton hidden={heroReady} />
           <div
             className={`app-entrance-wrapper ${heroReady ? 'entrance-ready' : 'entrance-loading'} ${entranceSettled ? 'entrance-settled' : ''}`}
             style={{ width: '100%' }}

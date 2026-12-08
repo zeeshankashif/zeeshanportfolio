@@ -85,6 +85,90 @@
     opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* —— Hero skeleton (pre-loader) ——
+   Sits on top of app-entrance-wrapper, at the same spot the real hero
+   renders at, and fades/blurs itself out once the hero image is ready. */
+.hero-skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 1;
+  filter: blur(0px);
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.hero-skeleton--hidden {
+  opacity: 0;
+  filter: blur(12px);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--card) 30%,
+    rgba(140, 140, 140, 0.22) 45%,
+    var(--card) 60%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.7s ease-in-out infinite;
+  border-radius: 8px;
+  display: block;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 120% 50%; }
+  100% { background-position: -20% 50%; }
+}
+
+.hero-skeleton .hero-avatar-frame {
+  box-shadow: none;
+}
+
+.skeleton-line {
+  height: 1em;
+  margin: 0 0 0.85rem;
+}
+
+.skeleton-line--eyebrow {
+  width: 110px;
+  height: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.skeleton-line--title-a {
+  width: 80%;
+  height: clamp(2.5rem, 7vw, 4rem);
+  margin-bottom: 0.6rem;
+  border-radius: 10px;
+}
+
+.skeleton-line--title-b {
+  width: 48%;
+  height: clamp(2.5rem, 7vw, 4rem);
+  margin-bottom: 1.4rem;
+  border-radius: 10px;
+}
+
+.skeleton-line--sub {
+  width: 70%;
+  max-width: 23rem;
+  height: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-skeleton .skeleton-pill {
+  width: 112px;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.hero-skeleton .skeleton-pill--wide {
+  width: 160px;
+}
+
   /* —— Glass panel —— */
   .glass-panel {
     background: var(--card);
@@ -1551,6 +1635,10 @@ button.nav-brand {
     .photo-wrap::after {
       transition: none;
       animation: none;
+    }
+    .skeleton-shimmer {
+      animation: none;
+      background-position: 50% 50%;
     }
     .hero-photo{
   margin-top: 12px !important;
