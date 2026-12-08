@@ -4,6 +4,7 @@ import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
 import { useMotionValue, useSpring } from 'framer-motion';
 // 1. Re-imported Lenis for desktop premium scroll physics
 import { ReactLenis } from 'lenis/react';
+import { ThumbImg, ThumbTilePlaceholder, useImagePreload } from './ThumbMedia';
 
 const NAV = [
   { id: 'home', label: 'Home' },
@@ -212,6 +213,36 @@ function WorkSection() {
   );
 }
 
+function ProjectCard({ p, i, active }) {
+  // Background-image tiles don't fire their own load event, so we preload
+  // the same URL with a plain Image() just to know when to fade the real
+  // tile in over the ThumbHash placeholder.
+  const loaded = useImagePreload(p.image);
+  return (
+    <a
+      className={`project-block lift ${active ? 'lift--in' : ''}`}
+      style={{ '--i': `${i * 90}ms` }}
+      href={p.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ThumbTilePlaceholder file={p.image} hidden={loaded} />
+      <div
+        className={`project-block__media ${loaded ? 'is-loaded' : ''}`}
+        style={{ backgroundImage: `url(${p.image})` }}
+        aria-hidden="true"
+      />
+      <div className="project-block__scrim" aria-hidden="true" />
+      <div className="project-block__body">
+        <span className="project-block__tag">{p.tag}</span>
+        <h3 className="project-block__title">{p.name}</h3>
+        <p className="project-block__text">{p.blurb}</p>
+        <span className="project-block__cta">Visit site →</span>
+      </div>
+    </a>
+  );
+}
+
 function ProjectsSection() {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
@@ -222,31 +253,41 @@ function ProjectsSection() {
         <p className="section-leadd">Better Experience on Desktop</p>
         <div className="project-grid">
           {PROJECTS.map((p, i) => (
-            <a
-              key={p.name}
-              className={`project-block lift ${active ? 'lift--in' : ''}`}
-              style={{ '--i': `${i * 90}ms` }}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                className="project-block__media"
-                style={{ backgroundImage: `url(${p.image})` }}
-                aria-hidden="true"
-              />
-              <div className="project-block__scrim" aria-hidden="true" />
-              <div className="project-block__body">
-                <span className="project-block__tag">{p.tag}</span>
-                <h3 className="project-block__title">{p.name}</h3>
-                <p className="project-block__text">{p.blurb}</p>
-                <span className="project-block__cta">Visit site →</span>
-              </div>
-            </a>
+            <ProjectCard key={p.name} p={p} i={i} active={active} />
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function MotionCard({ p, i, active }) {
+  const loaded = useImagePreload(p.image);
+  return (
+    <a
+      className={`motion-block lift ${active ? 'lift--in' : ''}`}
+      style={{ '--i': `${i * 90}ms` }}
+      href={p.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ThumbTilePlaceholder file={p.image} hidden={loaded} />
+      <div
+        className={`motion-block__media ${loaded ? 'is-loaded' : ''}`}
+        style={{
+          backgroundImage: `url(${p.image})`,
+          backgroundPosition: p.backgroundPosition || 'center'
+        }}
+        aria-hidden="true"
+      />
+      <div className="motion-block__scrim" aria-hidden="true" />
+      <div className="motion-block__body">
+        {p.tag && <span className="motion-block__tag">{p.tag}</span>}
+        <h3 className="motion-block__title">{p.name}</h3>
+        <p className="motion-block__text">{p.blurb}</p>
+        <span className="motion-block__cta">View 3D Motion Site →</span>
+      </div>
+    </a>
   );
 }
 
@@ -260,36 +301,46 @@ function MotionSection() {
         <h2 className="section-titles">ANIMATED SITES</h2>
         <div className="motion-grid">
           {MOTION.map((p, i) => (
-            <a
-              key={p.name}
-              className={`motion-block lift ${active ? 'lift--in' : ''}`}
-              style={{ '--i': `${i * 90}ms` }}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                className="motion-block__media"
-                style={{ 
-                  backgroundImage: `url(${p.image})`,
-                  backgroundPosition: p.backgroundPosition || 'center'
-                }}
-                aria-hidden="true"
-              />
-              <div className="motion-block__scrim" aria-hidden="true" />
-              <div className="motion-block__body">
-                {p.tag && <span className="motion-block__tag">{p.tag}</span>}
-                <h3 className="motion-block__title">{p.name}</h3>
-                <p className="motion-block__text">{p.blurb}</p>
-                <span className="motion-block__cta">View 3D Motion Site →</span>
-              </div>
-            </a>
+            <MotionCard key={p.name} p={p} i={i} active={active} />
           ))}
         </div>
       </div>
     </section>
   );
 }
+
+function MakCard({ p, i, active }) {
+  const loaded = useImagePreload(p.image);
+  return (
+    <a
+      className={`motion-block lift ${active ? 'lift--in' : ''}`}
+      style={{ '--i': `${i * 90}ms` }}
+      href={p.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ThumbTilePlaceholder file={p.image} hidden={loaded} />
+      <div
+        className={`motion-block__media ${loaded ? 'is-loaded' : ''}`}
+        style={{
+          backgroundImage: `url(${p.image})`,
+          backgroundPosition: p.backgroundPosition || 'center',
+          backgroundSize: p.backgroundSize || 'cover',
+          backgroundRepeat: p.backgroundRepeat || 'no-repeat'
+        }}
+        aria-hidden="true"
+      />
+      <div className="motion-block__scrim" aria-hidden="true" />
+      <div className="motion-block__body">
+        {p.tag && <span className="motion-block__tag">{p.tag}</span>}
+        <h3 className="motion-block__title">{p.name}</h3>
+        <p className="motion-block__text">{p.blurb}</p>
+        <span className="motion-block__cta">View Website →</span>
+      </div>
+    </a>
+  );
+}
+
 function MAKSection() {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
@@ -300,32 +351,7 @@ function MAKSection() {
         <h2 className="section-titles">Website Redesign</h2>
         <div className="mak-grid">
           {MAK.map((p, i) => (
-            <a
-              key={p.name}
-              className={`motion-block lift ${active ? 'lift--in' : ''}`}
-              style={{ '--i': `${i * 90}ms` }}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                className="motion-block__media"
-                style={{ 
-                  backgroundImage: `url(${p.image})`,
-                  backgroundPosition: p.backgroundPosition || 'center',
-                  backgroundSize: p.backgroundSize || 'cover',
-                  backgroundRepeat: p.backgroundRepeat || 'no-repeat'
-                }}
-                aria-hidden="true"
-              />
-              <div className="motion-block__scrim" aria-hidden="true" />
-              <div className="motion-block__body">
-                {p.tag && <span className="motion-block__tag">{p.tag}</span>}
-                <h3 className="motion-block__title">{p.name}</h3>
-                <p className="motion-block__text">{p.blurb}</p>
-                <span className="motion-block__cta">View Website →</span>
-              </div>
-            </a>
+            <MakCard key={p.name} p={p} i={i} active={active} />
           ))}
         </div>
       </div>
@@ -359,10 +385,12 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
           WebkitMaskImage: '-webkit-radial-gradient(white, black)' 
         }}
       >
-        <img 
-          src={imageSrc} 
-          alt={item.title} 
+        <ThumbImg
+          file={showAfter ? item.after : item.before}
+          src={imageSrc}
+          alt={item.title}
           style={{ width: '100%', height: 'auto', objectFit: 'cover', display: 'block' }}
+          wrapStyle={{ display: 'block', width: '100%' }}
         />
         <div className="button-container">
           <button className="button-before" style={{ fontSize: '0.8rem', padding: '6px 20px' }}>
@@ -442,9 +470,10 @@ function AboutSection({ onOpenCv }) {
         <h2 className="section-titlez">
           Zeeshan Kashif 
           <span className="flag-container">
-            <img 
-              src="flag.avif" 
-              alt="PK" 
+            <ThumbImg
+              file="flag.avif"
+              src="flag.avif"
+              alt="PK"
               className="name-flag"
             />
           </span>
@@ -621,7 +650,13 @@ function App() {
   // finished playing, so we can strip filter/transform/will-change and hand
   // the hero buttons back as plain, un-composited elements (see App.css).
   const [entranceSettled, setEntranceSettled] = useState(false);
-  const heroReady = heroActive && heroImageLoaded;
+  // The skeleton stays up until EVERYTHING the hero needs is ready:
+  //  - both hero photos preloaded, - fonts loaded, - window 'load' fired,
+  //  - and a minimum display time so it never just flashes for a split second.
+  const [heroAssetsReady, setHeroAssetsReady] = useState(false);
+  const [skeletonMinElapsed, setSkeletonMinElapsed] = useState(false);
+  const SKELETON_MIN_MS = 1500; // <- raise/lower to taste
+  const heroReady = heroActive && heroImageLoaded && heroAssetsReady && skeletonMinElapsed;
 
   // If the hero ever goes back to "loading" (e.g. useRepeatableIntersect
   // replays it), drop the settled flag so it can properly re-settle once
@@ -722,9 +757,21 @@ function App() {
       }
     };
 
+    const minTimer = setTimeout(() => setSkeletonMinElapsed(true), SKELETON_MIN_MS);
+
+    const fontsReady = document.fonts && document.fonts.ready
+      ? document.fonts.ready.catch(() => {})
+      : Promise.resolve();
+    const windowLoaded = new Promise(resolve => {
+      if (document.readyState === 'complete') resolve();
+      else window.addEventListener('load', () => resolve(), { once: true });
+    });
+
     // Phase 1: hero photos load in parallel, at full priority, with nothing else competing for bandwidth.
     Promise.all(coreHeroAssets.map(url => preloadSingleImage(url)))
       .then(async () => {
+        await Promise.all([fontsReady, windowLoaded]);
+        setHeroAssetsReady(true);
         // Phase 2: the instant the hero is ready to reveal, grab the CV quickly, before anything else.
         await preloadSingleImage(cvAsset);
         // Phase 3: everything else — projects, motion, MAK, and grading — streams in after that.
@@ -738,6 +785,7 @@ function App() {
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstall);
     return () => {
+      clearTimeout(minTimer);
       document.body.removeAttribute('data-theme');
       window.removeEventListener('resize', checkMobile);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
@@ -848,15 +896,23 @@ function App() {
                 <div ref={maskContainerRef} onMouseMove={handleHeroMouseMove} onMouseEnter={() => setIsHeroHovered(true)} onMouseLeave={() => setIsHeroHovered(false)} className="hero-visual" style={{ position: 'relative' }}>
                   <div className="hero-avatar-frame">
                     <div style={{ position: 'absolute', inset: 0, opacity: 1, zIndex: 1, transition: 'opacity 0.7s ease' }}>
-                      <img 
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} 
-                        src={`${process.env.PUBLIC_URL}/zeezee.avif`} 
-                        alt="Zeeshan Kashif Genuine" 
+                      <ThumbImg
+                        file="zeezee.avif"
+                        wrapStyle={{ display: 'block', width: '100%', height: '100%' }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+                        src={`${process.env.PUBLIC_URL}/zeezee.avif`}
+                        alt="Zeeshan Kashif Genuine"
                         onLoad={() => setHeroImageLoaded(true)}
                       />
                     </div>
                     <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none', maskImage: dreamyMask, WebkitMaskImage: dreamyMask, opacity: isHeroHovered ? 1 : 0, filter: isHeroHovered ? "blur(0px) contrast(100%)" : "blur(40px)", transition: 'opacity 0.7s ease, filter 0.7s cubic-bezier(0.16, 1, 0.3, 1)' }}>
-                      <img style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} src={`${process.env.PUBLIC_URL}/zexan.avif`} alt="ZEXAN Brand Reveal Overlay" />
+                      <ThumbImg
+                        file="zexan.avif"
+                        wrapStyle={{ display: 'block', width: '100%', height: '100%' }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+                        src={`${process.env.PUBLIC_URL}/zexan.avif`}
+                        alt="ZEXAN Brand Reveal Overlay"
+                      />
                     </div>
                     <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', zIndex: 3, border: '1px solid rgba(255,255,255,0.12)', pointerEvents: 'none', opacity: isHeroHovered ? 1 : 0.4, transition: 'opacity 0.5s ease' }} />
                   </div>
@@ -908,7 +964,8 @@ function App() {
               >
                 ✕
               </button>
-              <img
+              <ThumbImg
+                file="cv.avif"
                 src={`${process.env.PUBLIC_URL}/cv.avif`}
                 alt="Zeeshan Kashif CV"
                 className="cv-overlay__image"
