@@ -20,3 +20,4 @@ export function thumbHashToUrl(base64Hash) {
     return null;
   }
 }
+//node src/generate-thumbhashes.js
