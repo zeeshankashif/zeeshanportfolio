@@ -42,7 +42,7 @@ export function useImagePreload(src) {
  * `wrapStyle` to override that when you need it to fill a fixed-size
  * parent instead (e.g. `{ display: 'block', width: '100%', height: '100%' }`).
  */
-export function ThumbImg({ file, src, alt, className = '', style, wrapStyle, onLoad, ...rest }) {
+export function ThumbImg({ file, src, alt, className = '', style, wrapStyle, onLoad, useHash = true, ...rest }) {
   const [loaded, setLoaded] = useState(false);
   // If `src` changes under an already-mounted instance (e.g. a
   // before/after toggle re-using the same <img>), bring the placeholder
@@ -50,7 +50,9 @@ export function ThumbImg({ file, src, alt, className = '', style, wrapStyle, onL
   useEffect(() => {
     setLoaded(false);
   }, [src]);
-  const placeholderUrl = thumbHashToUrl(getHash(file || src));
+  // useHash={false} skips the blurred ThumbHash and shows the plain shimmer
+  // skeleton instead (used for the grading images).
+  const placeholderUrl = useHash ? thumbHashToUrl(getHash(file || src)) : null;
 
   return (
     <span className="thumb-wrap" style={wrapStyle}>

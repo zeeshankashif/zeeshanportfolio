@@ -387,6 +387,7 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
       >
         <ThumbImg
           file={showAfter ? item.after : item.before}
+          useHash={false}
           src={imageSrc}
           alt={item.title}
           style={{ width: '100%', height: 'auto', objectFit: 'cover', display: 'block' }}
