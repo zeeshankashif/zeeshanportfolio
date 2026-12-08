@@ -3056,3 +3056,64 @@ margin-left: -2px;
     cursor: none;
   }
 }
+
+
+/* ============================================================
+   HERO SKELETON — MOBILE MATCH (max-width: 768px)
+   Mirrors the real mobile hero: one-line title, centered copy,
+   and 4 buttons in a 2x2 grid (48% each). Desktop is untouched.
+   ============================================================ */
+.hero-skeleton .skeleton-pill--mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hero-skeleton .hero-copy {
+    align-items: center;
+  }
+
+  /* eyebrow ("PORTFOLIO") — centered, short */
+  .skeleton-line--eyebrow {
+    width: 5.5rem;
+    height: 0.8rem;
+    margin: 0.2rem auto 0.9rem;
+  }
+
+  /* real title is ONE line on mobile, so hide the second bar */
+  .skeleton-line--title-a {
+    width: 78%;
+    height: 2.1rem;
+    margin: 0.27rem auto 1.27rem;
+  }
+  .skeleton-line--title-b {
+    display: none;
+  }
+
+  /* tagline — centered single line */
+  .skeleton-line--sub {
+    width: 86%;
+    max-width: 28rem;
+    height: 1rem;
+    margin: 0.23rem auto calc(2rem + 0.23rem);
+  }
+
+  /* buttons: 4 pills, 2 per row, same as .hero-ctas .pill on mobile */
+  .hero-skeleton .skeleton-pill,
+  .hero-skeleton .skeleton-pill--wide {
+    display: block;
+    flex: 0 0 48%;
+    width: auto;
+    min-width: 0;
+    height: 2.55rem;
+  }
+  .hero-skeleton .skeleton-pill--mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .skeleton-line--title-a {
+    height: 1.85rem;       /* title is 2.2rem on small phones */
+    margin: 0.23rem auto 1.23rem;
+  }
+}

@@ -115,6 +115,7 @@ function HeroSkeleton({ hidden }) {
             <span className="skeleton-shimmer skeleton-pill" />
             <span className="skeleton-shimmer skeleton-pill" />
             <span className="skeleton-shimmer skeleton-pill skeleton-pill--wide" />
+            <span className="skeleton-shimmer skeleton-pill skeleton-pill--mobile-only" />
           </div>
         </div>
       </div>
