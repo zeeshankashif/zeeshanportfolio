@@ -19,8 +19,6 @@
     --surface-rgb: 246, 247, 248;
     --line: rgba(70, 70, 70, 0.512);
     --card: #efefef;
-    --skeleton-base: #dcdcdc;
-    --skeleton-highlight: #f7f7f7;
     --card-border: rgba(64, 64, 64, 0.24);
     --shadow: 0 18px 50px rgba(24, 24, 24, 0.08);
     --accent: #494949;
@@ -33,6 +31,10 @@
     --radius-card: 20px;
 
     --nav-height: 70px;
+
+    /* Skeleton colours: clearly darker than --bg so the placeholder is visible */
+    --skeleton-base: #dcdcdc;
+    --skeleton-hi: #f5f5f5;
   }
 
   .page[data-theme='dark'] {
@@ -43,8 +45,6 @@
     --surface-rgb: 0, 0, 0;
     --line: rgba(112, 112, 112, 0.276);
     --card: #111111;
-    --skeleton-base: #1c1c1c;
-    --skeleton-highlight: #333333;
     --card-border: rgba(124, 124, 124, 0.418);
     --shadow: 0 0px 40px rgba(102, 102, 102, 0.16);
     --accent: #37ff14c6;
@@ -52,6 +52,9 @@
     --btn-solid-fg: #ffffff;
     --bar-fill-a: rgb(36, 195, 0);
     --bar-fill-b: rgba(57, 255, 20, 1);
+
+    --skeleton-base: #1c1c1c;
+    --skeleton-hi: #343434;
   }
 
   .page {
@@ -113,7 +116,7 @@
   background: linear-gradient(
     100deg,
     var(--skeleton-base) 30%,
-    var(--skeleton-highlight) 45%,
+    var(--skeleton-hi) 45%,
     var(--skeleton-base) 60%
   );
   background-size: 300% 100%;
@@ -129,7 +132,6 @@
 
 .hero-skeleton .hero-avatar-frame {
   box-shadow: none;
-  border: none;
 }
 
 .skeleton-line {
@@ -172,52 +174,6 @@
 
 .hero-skeleton .skeleton-pill--wide {
   width: 160px;
-}
-
-/* —— ThumbHash media (hero avatars, CV, project/motion/mak tiles,
-   grading before/afters, the name flag) ——
-   Shared primitives used by src/ThumbMedia.js's <ThumbImg> and
-   <ThumbTilePlaceholder>. See src/thumbhashes.js for how the real
-   per-image hashes get filled in. */
-.thumb-wrap {
-  position: relative;
-  display: inline-block;
-  line-height: 0;
-}
-
-.thumb-placeholder {
-  background-size: cover;
-  background-position: center;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-
-/* Inside a <ThumbImg>'s own wrap span. */
-.thumb-wrap .thumb-placeholder {
-  position: absolute;
-  inset: 0;
-}
-
-.thumb-placeholder--hidden {
-  opacity: 0;
-}
-
-.thumb-img {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.thumb-img--loaded {
-  opacity: 1;
-}
-
-/* Sibling placeholder for background-image tiles (project/motion/mak
-   cards) — sits absolute inside the same positioned card, behind the
-   real .project-block__media / .motion-block__media div. */
-.thumb-placeholder--tile {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
 }
 
   /* —— Glass panel —— */
@@ -1013,13 +969,8 @@ button.nav-brand {
     background-size: cover;
     background-position: center 60%;
     transform: scale(1);
-    opacity: 0;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
-  }
-
-  .project-block__media.is-loaded {
-    opacity: 1;
   }
   .project-block:nth-child(1) .project-block__media {
     background-position: center 100%;
@@ -1209,14 +1160,9 @@ button.nav-brand {
     proportions weren't exactly what the image was tuned for, the leftover
     gap tiled the image instead of just leaving a blank edge. */
   transform: scale(1);
-  opacity: 0;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   /* filter: brightness(2.2) contrast(1.01) saturate(0.8) ;   */
-}
-
-.motion-block__media.is-loaded {
-  opacity: 1;
 }
 
   .motion-grid .motion-block:nth-child(1) .motion-block__media {
