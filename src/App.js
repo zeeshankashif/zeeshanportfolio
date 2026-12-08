@@ -4,6 +4,9 @@ import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
 import { useMotionValue, useSpring } from 'framer-motion';
 // 1. Re-imported Lenis for desktop premium scroll physics
 import { ReactLenis } from 'lenis/react';
+// ThumbHash placeholders (Projects section only)
+import { thumbHashToDataURL } from 'thumbhash';
+import PROJECT_THUMBHASHES from './projectThumbhashes';
 
 // Skeleton timing (ms)
 const SKELETON_DELAY_MS = 150;   // hero ready before this -> skeleton never appears (e.g. cached refresh)
@@ -217,6 +220,22 @@ function WorkSection() {
   );
 }
 
+// Decodes a base64 ThumbHash into a tiny blurred data URL (cached per image).
+const thumbCache = {};
+function getThumbUrl(image) {
+  if (thumbCache[image] !== undefined) return thumbCache[image];
+  let url = null;
+  const hash = PROJECT_THUMBHASHES[image];
+  if (hash) {
+    try {
+      const bytes = Uint8Array.from(atob(hash), c => c.charCodeAt(0));
+      url = thumbHashToDataURL(bytes);
+    } catch (e) { url = null; }
+  }
+  thumbCache[image] = url;
+  return url;
+}
+
 function ProjectsSection() {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
@@ -237,7 +256,12 @@ function ProjectsSection() {
             >
               <div
                 className="project-block__media"
-                style={{ backgroundImage: `url(${p.image})` }}
+                style={{
+                  // real image on top; ThumbHash blur shows underneath until it loads
+                  backgroundImage: getThumbUrl(p.image)
+                    ? `url(${p.image}), url(${getThumbUrl(p.image)})`
+                    : `url(${p.image})`
+                }}
                 aria-hidden="true"
               />
               <div className="project-block__scrim" aria-hidden="true" />
