@@ -335,7 +335,7 @@ button.nav-brand {
         font-weight: 800;
     margin: 0 0 1rem;
     font-size: 2.3rem;
-    /* letter-spacing: -0.03em; */
+    /* letter-spacing: -0.03em  ,; */
     display: inline-flex;
   align-items: center;
   gap: 12px; /* Adjusts the space between your name and the flag */
