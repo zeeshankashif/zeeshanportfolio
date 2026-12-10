@@ -281,6 +281,7 @@ button.nav-brand {
     transition: color 0.2s ease;
   }
 
+
   .nav-links a:hover {
     color: var(--fg);
     
@@ -3117,4 +3118,67 @@ background-position: 30% 30% !important;
   .hero-skeleton .skeleton-pill--mobile-only {
     display: block;
   }
+}
+
+
+/* ============================================================
+   LIQUID PRISM GLASS NAVBAR  (keep LAST in App.css)
+   data-glass="real"  -> Chromium: true refraction, built by Navbar() in App.js
+   data-glass="clear" -> Safari / Firefox: clear-glass fallback
+   One plain hairline edge, no rainbow outline, no overlay layers.
+   ============================================================ */
+.nav-glass-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nav-shell .nav.nav-glass {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;   /* plain hairline, like the reference */
+  border-radius: 24px !important;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.02) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(1.2) !important;   /* fallback */
+  backdrop-filter: blur(5px) saturate(1.2) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* The real thing: stretch + warp the backdrop through the lens */
+.nav-shell .nav.nav-glass[data-glass="real"] {
+  -webkit-backdrop-filter: url(#zx-real-glass) saturate(1.2) !important;
+  backdrop-filter: url(#zx-real-glass) saturate(1.2) !important;
+}
+
+.page[data-theme="light"] .nav-shell .nav.nav-glass {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 12px 34px rgba(20, 20, 20, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+.page[data-theme="dark"] .nav-shell .nav.nav-glass {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6) !important;
+}
+
+.nav-glass > * { position: relative; z-index: 1; }
+
+/* text stays readable on top of the warped scene */
+.page[data-theme="light"] .nav-glass .nav-links a,
+.page[data-theme="light"] .nav-glass .nav-brand {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.6);
+}
+.page[data-theme="dark"] .nav-glass .nav-links a,
+  .page[data-theme="dark"] .nav-glass .nav-brand {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+.nav-glass .nav-brand,
+.nav-glass .nav-theme-toggle {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .nav-shell .nav.nav-glass { border-radius: 20px !important; }
 }

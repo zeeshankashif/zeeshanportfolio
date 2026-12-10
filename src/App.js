@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import './App.css';
 import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
 import { useMotionValue, useSpring } from 'framer-motion';
@@ -121,10 +121,164 @@ function HeroSkeleton({ hidden }) {
   );
 }
 
+/* ------------------------------------------------------------
+   LIQUID PRISM GLASS NAVBAR
+   Everything under the bar is physically refracted through a thick,
+   curved lens (SVG displacement map), so content is stretched and warped
+   across the whole pane, not just blurred or tinted.
+   - Chromium (Chrome / Edge / Brave / Opera / Android Chrome):
+     real refraction via backdrop-filter: url(#filter)
+   - Safari / Firefox can't run SVG filters in backdrop-filter, so they get
+     a clear-glass fallback (light blur + hairline edge).
+   Tweak the whole look from this one object:
+------------------------------------------------------------ */
+const GLASS = {
+  refraction: 50,   // max px the scene is pulled at the rim (bigger = more stretch / warp)
+  bezel: 10,        // depth of the curved lens in px (auto-capped to half the nav height)
+  bulge: 0.3,       // extra magnification across the whole pane (0 = rim only)
+  dispersion: 0.07, // thin colour fringe on contours (0 = none, 0.2 = very rainbow)
+  frost: 0.4,       // softening only, keeps the glass clear
+};
+const GLASS_FILTER_ID = 'zx-real-glass';
+
+function supportsRealGlass() {
+  if (typeof navigator === 'undefined' || typeof CSS === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  return chromium && CSS.supports('backdrop-filter', 'url(#a)');
+}
+
+// Paints the displacement map for a rounded rectangle.
+// R = horizontal shift, G = vertical shift, 128 = no shift.
+// Convex-lens profile: the pull is strongest at the edge and eases to the
+// centre, plus a gentle pane-wide magnification, so letters under the glass
+// get stretched and melted the way a thick lens bends them.
+function buildDisplacementMap(w, h, radius, bezel, bulge) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  const px = img.data;
+  const cx = w / 2;
+  const cy = h / 2;
+  const r = Math.min(radius, cx, cy);
+  const ix = cx - r;
+  const iy = cy - r;
+  const clamp = (v) => Math.max(-1, Math.min(1, v));
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = x + 0.5 - cx;
+      const dy = y + 0.5 - cy;
+      const qx = Math.abs(dx) - ix;
+      const qy = Math.abs(dy) - iy;
+      const ox = Math.max(qx, 0);
+      const oy = Math.max(qy, 0);
+      const outside = Math.hypot(ox, oy);
+      const depth = -(outside + Math.min(Math.max(qx, qy), 0) - r); // px from edge, inward
+
+      let nx = 0;
+      let ny = 0; // outward surface normal
+      if (outside > 0) {
+        nx = (Math.sign(dx) * ox) / outside;
+        ny = (Math.sign(dy) * oy) / outside;
+      } else if (qx > qy) {
+        nx = Math.sign(dx);
+      } else {
+        ny = Math.sign(dy);
+      }
+
+      // rim lens: steep at the edge, flat in the middle
+      let mag = 0;
+      if (depth > 0 && depth < bezel) {
+        const t = depth / bezel;
+        mag = Math.pow(1 - t, 1.6);
+      }
+      // pane-wide magnification toward the centre line (vertical stretch)
+      const by = dy / cy;
+      const vx = -nx * mag;
+      const vy = -ny * mag - by * bulge * (1 - mag);
+
+      const i = (y * w + x) * 4;
+      px[i] = 128 + clamp(vx) * 127;
+      px[i + 1] = 128 + clamp(vy) * 127;
+      px[i + 2] = 128;
+      px[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
 function Navbar({ theme, onToggleTheme }) {
+  const navRef = useRef(null);
+  const [realGlass] = useState(supportsRealGlass);
+  const [glass, setGlass] = useState(null);
+
+  // Rebuild the displacement map whenever the nav changes size
+  // (resize, mobile 2-row layout, fonts loading, etc.)
+  useLayoutEffect(() => {
+    if (!realGlass) return undefined;
+    const el = navRef.current;
+    if (!el) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const w = Math.round(el.offsetWidth);
+      const h = Math.round(el.offsetHeight);
+      if (!w || !h) return;
+      const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 20;
+      setGlass((prev) => {
+        if (prev && prev.w === w && prev.h === h && prev.radius === radius) return prev;
+        const bezel = Math.min(GLASS.bezel, h / 2, w / 2);
+        return { w, h, radius, url: buildDisplacementMap(w, h, radius, bezel, GLASS.bulge) };
+      });
+    };
+    const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(update); });
+    ro.observe(el);
+    update();
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [realGlass]);
+
+  const mode = realGlass && glass ? 'real' : 'clear';
+  const S = GLASS.refraction * 2; // feDisplacementMap maps 0..255 to +/- scale/2
+
   return (
     <header className="nav-shell">
-      <nav className="nav glass-panel" aria-label="Primary">
+      {realGlass && glass && (
+        <svg className="nav-glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id={GLASS_FILTER_ID} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feImage href={glass.url} x="0" y="0" width={glass.w} height={glass.h} preserveAspectRatio="none" result="map" />
+
+              {/* One refraction pass per colour channel, each a hair stronger/weaker = thin prism fringe */}
+              <feDisplacementMap in="SourceGraphic" in2="map" scale={S * (1 + GLASS.dispersion)} xChannelSelector="R" yChannelSelector="G" result="dispR" />
+              <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+
+              <feDisplacementMap in="SourceGraphic" in2="map" scale={S} xChannelSelector="R" yChannelSelector="G" result="dispG" />
+              <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+
+              <feDisplacementMap in="SourceGraphic" in2="map" scale={S * (1 - GLASS.dispersion)} xChannelSelector="R" yChannelSelector="G" result="dispB" />
+              <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+
+              <feComposite in="chanR" in2="chanG" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg" />
+              <feComposite in="rg" in2="chanB" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rgb" />
+              <feGaussianBlur in="rgb" stdDeviation={GLASS.frost} />
+            </filter>
+          </defs>
+        </svg>
+      )}
+
+      <nav
+        ref={navRef}
+        className="nav glass-panel nav-glass"
+        data-glass={mode}
+        aria-label="Primary"
+      >
         <button className="nav-brand" onClick={() => scrollToId('home')}>
   ZEXAN
 </button>
