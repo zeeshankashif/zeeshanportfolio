@@ -45,7 +45,7 @@ const PROJECTS = [
 ];
 
 const MOTION = [
-  { name: 'BLOOM', tag:'', blurb: 'MOTION BALL', href: 'https://bloom-zexan.vercel.app/', image:'011.avif', backgroundPosition: 'center',backgroundSize: '150%',backgroundRepeat: 'no-repeat' },
+  { name: 'BLOOM', tag:'', blurb: 'MOTION BALL', href: 'https://bloom-zexan.vercel.app/', image:'011.avif', backgroundPosition: 'center' },
   { name: 'KATANA', tag: '', blurb: 'SWORD IN MOTION', href: 'https://katana-zexan.vercel.app/', image: 'model.avif', backgroundPosition: 'center 100%'},
   { name: 'ARTIMIZE', tag: '', blurb: 'MUSEUM GALLERY', href: 'https://artimize-zexan.vercel.app/', image: 'image.avif', backgroundPosition: 'center 0%'},
   { name: 'OVERCAST', tag: '', blurb: 'WEATHER INFO', href: 'https://overcast-zexan.vercel.app/', image: '112.avif', backgroundPosition: 'center 14%' },
@@ -71,9 +71,21 @@ const COLOR_GRADING = [
   { id: 12, title: 'Home', before: 'hom.avif', after: 'homs.avif' },
 ];
 
+// Lenis settings: desktop smooth wheel, phone smooth touch with 1:1 finger tracking + inertia
+const DESKTOP_LENIS_OPTIONS = { lerp: 0.14, duration: 1.2, syncTouch: false };
+const MOBILE_LENIS_OPTIONS = {
+  lerp: 0.14,
+  duration: 1.2,
+  syncTouch: true,
+  syncTouchLerp: 0.085,
+  touchInertiaExponent: 1.65,
+  touchMultiplier: 1.15,
+  overscroll: false,
+};
+
 // Exact unchanged scroll function as explicitly requested
 function scrollToId(id) {
-  if (id === 'home' || id === 'top') {
+  if (id === 'home') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
     const element = document.getElementById(id);
@@ -81,16 +93,6 @@ function scrollToId(id) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
-}
-
-function LiquidBackdrop() {
-  return (
-    <div className="liquid-backdrop" aria-hidden="true">
-      <div className="liquid-streak liquid-streak--a liquid-streak--on" />
-      <div className="liquid-streak liquid-streak--b liquid-streak--on" />
-      <div className="liquid-veil" />
-    </div>
-  );
 }
 
 // Placeholder shown in place of the hero while the real hero (avatar image +
@@ -143,6 +145,7 @@ const GLASS_FILTER_ID = 'zx-real-glass';
 
 function supportsRealGlass() {
   if (typeof navigator === 'undefined' || typeof CSS === 'undefined') return false;
+  if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
   const ua = navigator.userAgent || '';
   const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
   return chromium && CSS.supports('backdrop-filter', 'url(#a)');
@@ -798,6 +801,9 @@ function App() {
   const [heroRef, heroActive] = useRepeatableIntersect(0.08, '0px', true);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  // Decided once on load: selects phone vs desktop Lenis options and scrollbar visibility.
+  const [isPhoneLayout] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 768);
+  const lenisRef = useRef(null);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
   const [heroAssetsLoaded, setHeroAssetsLoaded] = useState(false); // both hero photos preloaded
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -870,9 +876,15 @@ function App() {
 
   // If the hero ever goes back to "loading" (e.g. useRepeatableIntersect
   // replays it), drop the settled flag so it can properly re-settle once
-  // the next reveal finishes.
+  // the next reveal finishes. Also include a fallback timer so mobile devices
+  // always release the full-page GPU composite layer after the entrance.
   useEffect(() => {
-    if (!heroReady) setEntranceSettled(false);
+    if (!heroReady) {
+      setEntranceSettled(false);
+      return undefined;
+    }
+    const fallback = setTimeout(() => setEntranceSettled(true), 1550);
+    return () => clearTimeout(fallback);
   }, [heroReady]);
 
   // CV popup state (open + closing, so the exit animation can play)
@@ -907,9 +919,6 @@ function App() {
   const smoothSize = useSpring(maskSizeValue, { damping: 40, stiffness: 120 });
 
   const [dreamyMask, setDreamyMask] = useState("");
-
-  // Hook definition used internally by Lenis layout wrappers
-  // const lenis = useLenis();
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -1003,12 +1012,15 @@ function App() {
     if (!isCvOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const lenis = lenisRef.current?.lenis;
+    if (lenis) lenis.stop();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeCv();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      if (lenis) lenis.start();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isCvOpen, closeCv]);
@@ -1049,26 +1061,10 @@ function App() {
     }
   };
 
-  return (
-    <ReactLenis 
-      root 
-      options={
-        isMobile 
-          ? { 
-              syncTouch: false,   // Restores pure native fluid touch physics on phones
-              smoothTouch: false, // Totally blocks tracking layer latency on drag inputs
-              autoPrevent: false
-            } 
-          : { 
-              lerp: 0.14,         // Premium easing curves on standard desktop viewports
-              duration: 1.2, 
-              syncTouch: false 
-            }
-      }
-    >
-      <div className="page" data-theme={theme} style={{ overflowX: 'hidden', width: '100%' }}>
-        <LiquidBackdrop />
-        <CustomScrollbar />
+  const page = (
+    <>
+      <div className="page" data-theme={theme} style={{ overflowX: 'clip', width: '100%' }}>
+        {!isPhoneLayout && <CustomScrollbar />}
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
           {showSkeleton && <HeroSkeleton hidden={heroReady} />}
@@ -1173,6 +1169,16 @@ function App() {
           </div>
         )}
       </div>
+    </>
+  );
+
+  return (
+    <ReactLenis
+      ref={lenisRef}
+      root
+      options={isPhoneLayout ? MOBILE_LENIS_OPTIONS : DESKTOP_LENIS_OPTIONS}
+    >
+      {page}
     </ReactLenis>
   );
 }
