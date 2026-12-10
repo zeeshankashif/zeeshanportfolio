@@ -23,7 +23,7 @@ const NAV = [
 ];
 
 const EXPERIENCE = [
-  { label: 'Web Development ( newbie )', value: 35, years: '8+ months' },
+  { label: 'Web Development ( newbie )', value: 35, years: '10+ months' },
   { label: 'WordPress', value: 80, years: 'Intermediate level' },
   { label: 'AI Utilization', value: 85, years: 'Advanced level' },
   { label: 'UI/UX Design', value: 82, years: 'Intermediate level' },
@@ -41,8 +41,6 @@ const PROJECTS = [
   { name: 'Real Estate', tag: 'Modern', blurb: 'Minimal and Clean', href: 'https://realestatezexan.vercel.app/', image:'real.avif', },
   { name: 'Toasty', tag: 'Cooking Site', blurb: 'AI Powered Cooking App.', href: 'https://toasty-zexan.vercel.app/', image: 'toasty.avif', },
   { name: 'Sneaky', tag: 'E-Commerce Website', blurb: 'Cool and Stylish', href: 'https://sneaky-zexan.vercel.app/', image: 'sneaky.avif', },
-  { name: 'Quantum Synthesis', tag: 'High End Neon', blurb: 'Smooth and Fluid', href: 'https://quantumsynthesis-zexan.vercel.app/', image: 'quantum.avif', },
-  { name: 'Motor Works', tag: 'Dealership', blurb: 'Tuned by ZEXAN', href: 'https://motorworks-zexan.vercel.app/', image: 'mw.avif', },
   { name: 'BMW M4', tag: 'Digital Showroom', blurb: 'Tuned by ZEXAN MENCY', href: 'https://bmw-zexan.vercel.app/', image: 'bmw.avif', },
 ];
 
@@ -509,8 +507,8 @@ function AboutSection({ onOpenCv }) {
             </>
           ) : (
             <>
-              <a className="pill pill--solid" href="mailto:zexan.one@gmail.com">Email Me</a>
-              <a className="pill pill--solid" href="https://github.com/zeeshankashif">Github</a>
+              <a className="pill pill--solidn" href="mailto:zexan.one@gmail.com">Email Me</a>
+              <a className="pill pill--solidn" href="https://github.com/zeeshankashif">Github</a>
             </>
           )}
           
@@ -520,7 +518,7 @@ function AboutSection({ onOpenCv }) {
       </div>
       <footer className="site-footer">
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
-        <span> - Verified ✔</span> 
+        <span> - Verified Fr ✔</span> 
       </footer>
     </section>
   );
