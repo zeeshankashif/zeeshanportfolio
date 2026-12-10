@@ -1550,8 +1550,9 @@ button.nav-brand {
     max-width: 40rem;
     font-size: 0.9rem;
     line-height: 0.25;
-    /* font-weight: 100; */
+    /* font-weight: 500; */
     margin: 5px 0 1.75rem;
+    /* font-family: 'Quicksand', sans-serif; */
   }
 
 
@@ -2472,7 +2473,9 @@ html {
 
 
   .install-banner {
-    font-size: 0.60rem;
+    font-size: 0.80rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
   }
 
   .banner-btns {
