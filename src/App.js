@@ -18,7 +18,7 @@ const NAV = [
   { id: 'experience', label: 'Skills' },
   { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
-  { id: 'grading', label: 'Grading'}, 
+  { id: 'grading', label: 'Grading' },
   { id: 'about', label: 'About' },
 ];
 
@@ -38,21 +38,21 @@ const WORK_ITEMS = [
 ];
 
 const PROJECTS = [
-  { name: 'Real Estate', tag: 'Modern', blurb: 'Minimal and Clean', href: 'https://realestatezexan.vercel.app/', image:'real.avif', },
+  { name: 'Real Estate', tag: 'Modern', blurb: 'Minimal and Clean', href: 'https://realestatezexan.vercel.app/', image: 'real.avif', },
   { name: 'Toasty', tag: 'Cooking Site', blurb: 'AI Powered Cooking App.', href: 'https://toasty-zexan.vercel.app/', image: 'toasty.avif', },
   { name: 'Sneaky', tag: 'E-Commerce Website', blurb: 'Cool and Stylish', href: 'https://sneaky-zexan.vercel.app/', image: 'sneaky.avif', },
   { name: 'BMW M4', tag: 'Digital Showroom', blurb: 'Tuned by ZEXAN MENCY', href: 'https://bmw-zexan.vercel.app/', image: 'bmw.avif', },
 ];
 
 const MOTION = [
-  { name: 'BLOOM', tag:'', blurb: 'MOTION BALL', href: 'https://bloom-zexan.vercel.app/', image:'011.avif', backgroundPosition: 'center' },
-  { name: 'KATANA', tag: '', blurb: 'SWORD IN MOTION', href: 'https://katana-zexan.vercel.app/', image: 'model.avif', backgroundPosition: 'center 100%'},
-  { name: 'ARTIMIZE', tag: '', blurb: 'MUSEUM GALLERY', href: 'https://artimize-zexan.vercel.app/', image: 'image.avif', backgroundPosition: 'center 0%'},
+  { name: 'BLOOM', tag: '', blurb: 'MOTION BALL', href: 'https://bloom-zexan.vercel.app/', image: '011.avif', backgroundPosition: 'center' },
+  { name: 'KATANA', tag: '', blurb: 'SWORD IN MOTION', href: 'https://katana-zexan.vercel.app/', image: 'model.avif', backgroundPosition: 'center 100%' },
+  { name: 'ARTIMIZE', tag: '', blurb: 'MUSEUM GALLERY', href: 'https://artimize-zexan.vercel.app/', image: 'image.avif', backgroundPosition: 'center 0%' },
   { name: 'OVERCAST', tag: '', blurb: 'WEATHER INFO', href: 'https://overcast-zexan.vercel.app/', image: '112.avif', backgroundPosition: 'center 14%' },
 ];
 const MAK = [
-  { name: 'ORIGINAL SITE', tag:'', blurb: 'MAK DEVELOPERS.NET', href: 'https://makdevelopers.net/', image:'mako.avif', backgroundPosition: 'center',backgroundSize: '150%',backgroundRepeat: 'no-repeat' },
-  { name: 'REDESIGNED SITE', tag:'', blurb: 'BY ZEXAN', href: 'https://mak-zexan.vercel.app/', image:'makr.avif', backgroundPosition: 'center',backgroundSize: '150%',backgroundRepeat: 'no-repeat' },
+  { name: 'ORIGINAL SITE', tag: '', blurb: 'MAK DEVELOPERS.NET', href: 'https://makdevelopers.net/', image: 'mako.avif', backgroundPosition: 'center', backgroundSize: '150%', backgroundRepeat: 'no-repeat' },
+  { name: 'REDESIGNED SITE', tag: '', blurb: 'BY ZEXAN', href: 'https://mak-zexan.vercel.app/', image: 'makr.avif', backgroundPosition: 'center', backgroundSize: '150%', backgroundRepeat: 'no-repeat' },
 
 ];
 
@@ -71,17 +71,8 @@ const COLOR_GRADING = [
   { id: 12, title: 'Home', before: 'hom.avif', after: 'homs.avif' },
 ];
 
-// Lenis settings: desktop smooth wheel, phone smooth touch with 1:1 finger tracking + inertia
+// Lenis settings for desktop only (phones use native scrolling)
 const DESKTOP_LENIS_OPTIONS = { lerp: 0.14, duration: 1.2, syncTouch: false };
-const MOBILE_LENIS_OPTIONS = {
-  lerp: 0.14,
-  duration: 1.2,
-  syncTouch: true,
-  syncTouchLerp: 0.085,
-  touchInertiaExponent: 1.65,
-  touchMultiplier: 1.15,
-  overscroll: false,
-};
 
 // Exact unchanged scroll function as explicitly requested
 function scrollToId(id) {
@@ -145,7 +136,6 @@ const GLASS_FILTER_ID = 'zx-real-glass';
 
 function supportsRealGlass() {
   if (typeof navigator === 'undefined' || typeof CSS === 'undefined') return false;
-  if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
   const ua = navigator.userAgent || '';
   const chromium = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
   return chromium && CSS.supports('backdrop-filter', 'url(#a)');
@@ -283,8 +273,8 @@ function Navbar({ theme, onToggleTheme }) {
         aria-label="Primary"
       >
         <button className="nav-brand" onClick={() => scrollToId('home')}>
-  ZEXAN
-</button>
+          ZEXAN
+        </button>
         <ul className="nav-links">
           {NAV.map(({ id, label }) => (
             <li key={id}>
@@ -440,7 +430,7 @@ function MotionSection() {
   return (
     <section id="motion" className="section" ref={ref}>
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
-                <p className="eyebrows">SCROLL TRIGGER</p>
+        <p className="eyebrows">SCROLL TRIGGER</p>
 
         <h2 className="section-titles">ANIMATED SITES</h2>
         <div className="motion-grid">
@@ -455,7 +445,7 @@ function MotionSection() {
             >
               <div
                 className="motion-block__media"
-                style={{ 
+                style={{
                   backgroundImage: `url(${p.image})`,
                   backgroundPosition: p.backgroundPosition || 'center'
                 }}
@@ -480,7 +470,7 @@ function MAKSection() {
   return (
     <section id="mak" className="section" ref={ref}>
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
-                <p className="eyebrows">BEFORE VS AFTER</p>
+        <p className="eyebrows">BEFORE VS AFTER</p>
 
         <h2 className="section-titles">Website Redesign</h2>
         <div className="mak-grid">
@@ -495,7 +485,7 @@ function MAKSection() {
             >
               <div
                 className="motion-block__media"
-                style={{ 
+                style={{
                   backgroundImage: `url(${p.image})`,
                   backgroundPosition: p.backgroundPosition || 'center',
                   backgroundSize: p.backgroundSize || 'cover',
@@ -525,28 +515,28 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
     setShowAfter(forceShowAfter);
   }, [forceShowAfter]);
 
-  const imageSrc = showAfter 
-    ? `${process.env.PUBLIC_URL}/${item.after}` 
+  const imageSrc = showAfter
+    ? `${process.env.PUBLIC_URL}/${item.after}`
     : `${process.env.PUBLIC_URL}/${item.before}`;
 
   return (
-    <article 
-      className={`grading-card glass-panel lift ${active ? 'lift--in' : ''}`} 
+    <article
+      className={`grading-card glass-panel lift ${active ? 'lift--in' : ''}`}
       style={{ '--i': `${index * 120}ms` }}
       onClick={() => setShowAfter(!showAfter)}
     >
-      <div 
-        className="photo-card-body" 
-        style={{ 
-          overflow: 'hidden', 
-          position: 'relative', 
-          transform: 'translateZ(0)', 
-          WebkitMaskImage: '-webkit-radial-gradient(white, black)' 
+      <div
+        className="photo-card-body"
+        style={{
+          overflow: 'hidden',
+          position: 'relative',
+          transform: 'translateZ(0)',
+          WebkitMaskImage: '-webkit-radial-gradient(white, black)'
         }}
       >
-        <img 
-          src={imageSrc} 
-          alt={item.title} 
+        <img
+          src={imageSrc}
+          alt={item.title}
           style={{ width: '100%', height: 'auto', objectFit: 'cover', display: 'block' }}
         />
         <div className="button-container">
@@ -556,8 +546,8 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
         </div>
         <div className="photo-overlay">
           <div className="overlay-content">
-              <h3>{item.title}</h3>
-              <span className="status-tag">{showAfter ? 'AFTER' : 'BEFORE'}</span>
+            <h3>{item.title}</h3>
+            <span className="status-tag">{showAfter ? 'AFTER' : 'BEFORE'}</span>
           </div>
         </div>
       </div>
@@ -568,7 +558,7 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
 function GradingSection() {
   const [sectionRef, sectionActive] = useRepeatableIntersect(0.05, '0px 0px -4% 0px', true);
   const [gridRef, gridActive] = useRepeatableIntersect(0.1, '0px 0px -1% 0px', true);
-  
+
   const [globalShowAfter, setGlobalShowAfter] = useState(false);
   const toggleAll = () => setGlobalShowAfter(!globalShowAfter);
 
@@ -588,23 +578,23 @@ function GradingSection() {
         <p className="section-note">Tip : View in Dark Mode for a better comparison of the Graded Images.</p>
         <p className="section-note">Software : Adobe Lightroom <span className="lr-logo">Lr</span></p>
 
-        <div 
+        <div
           ref={gridRef}
           className={`card-grid reveal ${gridActive ? 'reveal--in' : ''}`}
           style={{ marginTop: '30px' }}
         >
           {COLOR_GRADING.map((item, i) => (
-            <ColorGradeCard 
-              key={item.id} 
-              item={item} 
-              index={i} 
-              active={gridActive} 
-              forceShowAfter={globalShowAfter} 
+            <ColorGradeCard
+              key={item.id}
+              item={item}
+              index={i}
+              active={gridActive}
+              forceShowAfter={globalShowAfter}
             />
           ))}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'left', marginTop: '20px' , marginBottom: '-50px'}}>
+        <div style={{ display: 'flex', justifyContent: 'left', marginTop: '20px', marginBottom: '-50px' }}>
           <button className="pill pill--solid" onClick={toggleAll}>
             {globalShowAfter ? 'RAW THEM ALL' : 'GRADE THEM ALL'}
           </button>
@@ -616,8 +606,8 @@ function GradingSection() {
 
 function AboutSection({ onOpenCv }) {
   const [ref, active] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
-  
-  const isFreelancer = typeof window !== 'undefined' && 
+
+  const isFreelancer = typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('source') === 'freelancer';
 
   return (
@@ -625,17 +615,17 @@ function AboutSection({ onOpenCv }) {
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrow">About</p>
         <h2 className="section-titlez">
-          Zeeshan Kashif 
+          Zeeshan Kashif
           <span className="flag-container">
-            <img 
-              src="flag.avif" 
-              alt="PK" 
+            <img
+              src="flag.avif"
+              alt="PK"
               className="name-flag"
             />
           </span>
         </h2>
         <p className="about-text">I Love everything that goes FAST & BOOM</p>
-        
+
         {!isFreelancer && (
           <>
             <p className="about-text" >Email : zexan.one@gmail.com</p>
@@ -646,16 +636,16 @@ function AboutSection({ onOpenCv }) {
         <div className="about-actions">
           {isFreelancer ? (
             <>
-              <a 
-                className="pill pill--solid" 
-                href="https://www.freelancer.pk/u/zeeshankashiff" 
-                target="_blank" 
+              <a
+                className="pill pill--solid"
+                href="https://www.freelancer.pk/u/zeeshankashiff"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 Hire Me
               </a>
-              <a 
-                className="pill pill--solid" 
+              <a
+                className="pill pill--solid"
                 href="#experience"
                 onClick={(e) => { e.preventDefault(); scrollToId('experience'); }}
               >
@@ -668,18 +658,18 @@ function AboutSection({ onOpenCv }) {
               <a className="pill pill--solidn" href="https://github.com/zeeshankashif">Github</a>
             </>
           )}
-          
+
           <a href="https://www.linkedin.com/in/zeeshankashif-linked-in" target="_blank" rel="noopener noreferrer" className="pill pill--ghost">LinkedIn</a>
           <button type="button" className="pill pill--ghost" onClick={onOpenCv}>View CV</button>
         </div>
       </div>
       <footer className="site-footer">
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
-        <span> - Verified Fr ✔</span> 
+        <span> - Verified Fr ✔</span>
       </footer>
     </section>
   );
-} 
+}
 
 /* ------------------------------------------------------------
    Custom scrollbar (desktop only — CSS hides it on touch/mobile).
@@ -796,14 +786,13 @@ function CustomScrollbar() {
 
 function App() {
 
-  
+
   const [theme, setTheme] = useState('light');
   const [heroRef, heroActive] = useRepeatableIntersect(0.08, '0px', true);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
-  // Decided once on load: selects phone vs desktop Lenis options and scrollbar visibility.
+  // Decided once on load: phones skip Lenis entirely and use native scrolling.
   const [isPhoneLayout] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 768);
-  const lenisRef = useRef(null);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
   const [heroAssetsLoaded, setHeroAssetsLoaded] = useState(false); // both hero photos preloaded
   const [fontsLoaded, setFontsLoaded] = useState(false);
@@ -931,7 +920,7 @@ function App() {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
 
@@ -959,7 +948,7 @@ function App() {
         const img = new Image();
         img.src = url;
         img.onload = () => resolve();
-        img.onerror = () => resolve(); 
+        img.onerror = () => resolve();
       });
     };
 
@@ -967,7 +956,7 @@ function App() {
       for (let i = 0; i < urls.length; i += batchSize) {
         const batch = urls.slice(i, i + batchSize);
         await Promise.all(batch.map(url => preloadSingleImage(url)));
-        
+
         await new Promise(resolve => {
           if ('requestIdleCallback' in window) {
             window.requestIdleCallback(() => resolve());
@@ -1012,15 +1001,12 @@ function App() {
     if (!isCvOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const lenis = lenisRef.current?.lenis;
-    if (lenis) lenis.stop();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeCv();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      if (lenis) lenis.start();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isCvOpen, closeCv]);
@@ -1028,7 +1014,7 @@ function App() {
   useEffect(() => {
     const updateHeroMask = () => {
       const size = smoothSize.get();
-      const featherStart = size * 0.40; 
+      const featherStart = size * 0.40;
       const maskString = `radial-gradient(circle ${size}px at ${smoothX.get()}px ${smoothY.get()}px, black ${featherStart}px, transparent 100%)`;
       setDreamyMask(maskString);
     };
@@ -1063,7 +1049,7 @@ function App() {
 
   const page = (
     <>
-      <div className="page" data-theme={theme} style={{ overflowX: 'clip', width: '100%' }}>
+      <div className="page" data-theme={theme} style={{ overflowX: 'hidden', width: '100%' }}>
         {!isPhoneLayout && <CustomScrollbar />}
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
@@ -1094,14 +1080,14 @@ function App() {
                 <div ref={maskContainerRef} onMouseMove={handleHeroMouseMove} onMouseEnter={() => setIsHeroHovered(true)} onMouseLeave={() => setIsHeroHovered(false)} className="hero-visual" style={{ position: 'relative' }}>
                   <div className="hero-avatar-frame">
                     <div style={{ position: 'absolute', inset: 0, opacity: 1, zIndex: 1, transition: 'opacity 0.7s ease' }}>
-                      <img 
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} 
-                        src={`${process.env.PUBLIC_URL}/zeezee.avif`} 
-                        alt="Zeeshan Kashif Genuine" 
+                      <img
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+                        src={`${process.env.PUBLIC_URL}/zeezee.avif`}
+                        alt="Zeeshan Kashif Genuine"
                         onLoad={(e) => {
                           // Wait for the decode too, so the photo doesn't pop in after the reveal
                           const el = e.currentTarget;
-                          const decoded = el.decode ? el.decode().catch(() => {}) : Promise.resolve();
+                          const decoded = el.decode ? el.decode().catch(() => { }) : Promise.resolve();
                           decoded.then(() => setHeroImageLoaded(true));
                         }}
                         onError={() => setHeroImageLoaded(true)}
@@ -1121,9 +1107,9 @@ function App() {
                     <button type="button" className="pill pill--solid" onClick={() => scrollToId('experience')}>Experience</button>
                     <button type="button" className="pill pill--solid" onClick={() => scrollToId('projects')}>Projects</button>
 
-                    <a href="https://www.linkedin.com/in/zeeshankashif-linked-in" target="_blank" rel="noopener noreferrer" className="pill pill--ghost">LinkedIn</a> 
+                    <a href="https://www.linkedin.com/in/zeeshankashif-linked-in" target="_blank" rel="noopener noreferrer" className="pill pill--ghost">LinkedIn</a>
                     <button type="button" className="pill pill--ghost" onClick={() => setIsCvOpen(true)}>View CV</button>
-                   
+
                     {!isMobile && (<p className="pill pill--solidd">HOVER ON THE PHOTO TO ILLUMINATE MY DREAM !</p>)}
                   </div>
                 </div>
@@ -1134,7 +1120,7 @@ function App() {
             <WorkSection />
             <ProjectsSection />
             <MotionSection />
-            
+
             <MAKSection />
             <GradingSection />
             <div className="section-divider" aria-hidden="true" />
@@ -1172,12 +1158,10 @@ function App() {
     </>
   );
 
+  if (isPhoneLayout) return page;
+
   return (
-    <ReactLenis
-      ref={lenisRef}
-      root
-      options={isPhoneLayout ? MOBILE_LENIS_OPTIONS : DESKTOP_LENIS_OPTIONS}
-    >
+    <ReactLenis root options={DESKTOP_LENIS_OPTIONS}>
       {page}
     </ReactLenis>
   );
