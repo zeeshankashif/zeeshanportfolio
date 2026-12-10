@@ -469,6 +469,9 @@ button.nav-brand {
   }
 
   .pill--solid {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.75rem;
 
     background: var(--btn-solid-bg);
     color: var(--btn-solid-fg);
@@ -477,11 +480,19 @@ button.nav-brand {
   }
   [data-theme="light"] .pill--solidn{
     background: #181818;
+      font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+
     color: #ffffff;
     box-shadow: 0 10px 24px rgba(24, 24, 24, 0.18);
  }
   [data-theme="dark"] .pill--solidn{
     background: #f1f1f1;
+      font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+
     color: #181818;
     box-shadow: 0 10px 24px rgba(24, 24, 24, 0.18);
  }
@@ -523,6 +534,9 @@ button.nav-brand {
 
   .pill--ghost {
     background: transparent;
+       font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.75rem;
     color: var(--fg);
     border: 1px solid var(--line);
   }
@@ -787,6 +801,9 @@ button.nav-brand {
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--muted);
+   
+
+
   }
 
   .bar-track {
@@ -869,6 +886,8 @@ button.nav-brand {
 
 
   .mini-stat__cap {
+   
+  
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--muted);
@@ -1499,8 +1518,8 @@ button.nav-brand {
 }
 [data-theme='light'] .status-tag {
   color: #00e1ff; /* blue */
-  font-weight: 999;
-  text-transform: uppercase;
+  font-weight: 800;
+font-family: 'montserrat', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 1px;
 }
@@ -1514,6 +1533,8 @@ button.nav-brand {
 }
 
 .button-before {
+     font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
    display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1526,7 +1547,7 @@ button.nav-brand {
     cursor: pointer;
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
-    font-family: inherit;
+   
     background-color: #00000083;
     color: #ffffff;
 }
