@@ -1693,7 +1693,7 @@ button.nav-brand {
 }
 
 .site-footer {
-
+margin-bottom: 20px;
   max-width: 100%;
   margin: 4rem auto 0;
   padding-top: 1.5rem;
@@ -1702,6 +1702,37 @@ button.nav-brand {
   font-size: 0.85rem;
   font-weight: 400;
   font-family: 'Montserrat';
+}
+/* ---------- Verified badge (pure CSS) ---------- */
+.verified-badge {
+  position: relative;
+  display: inline-block;
+  width: 1.25em;                 /* scales with the footer font-size */
+  height: 1.25em;
+  margin-left: 0.3em;
+  vertical-align: -0.28em;
+  box-sizing: border-box;
+
+  /* Badge takes the footer text colour:
+     light theme -> dark (#111 / #303030), dark theme -> white */
+  background-color: currentColor;
+
+  /* 15-point starburst */
+  clip-path: polygon(48.6% 0.0%, 51.4% 0.0%, 58.6% 9.4%, 69.1% 3.8%, 71.6% 4.9%, 74.4% 16.4%, 86.2% 15.5%, 88.1% 17.6%, 85.9% 29.3%, 97.1% 33.2%, 98.0% 35.9%, 91.3% 45.7%, 99.9% 53.8%, 99.6% 56.6%, 89.5% 62.8%, 94.0% 73.8%, 92.6% 76.2%, 80.8% 77.8%, 80.5% 89.6%, 78.2% 91.3%, 66.9% 87.9%, 61.8% 98.6%, 59.0% 99.2%, 50.0% 91.5%, 41.0% 99.2%, 38.2% 98.6%, 33.1% 87.9%, 21.8% 91.3%, 19.5% 89.6%, 19.2% 77.8%, 7.4% 76.2%, 6.0% 73.8%, 10.5% 62.8%, 0.4% 56.6%, 0.1% 53.8%, 8.7% 45.7%, 2.0% 35.9%, 2.9% 33.2%, 14.1% 29.2%, 11.9% 17.6%, 13.8% 15.5%, 25.6% 16.4%, 28.4% 4.9%, 30.9% 3.8%, 41.4% 9.4%);
+}
+
+/* The tick, cut out in the page background colour */
+.verified-badge::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 0.27em;
+  height: 0.52em;
+  border-right: 0.15em solid var(--bg);   /* light: #f0f0f0, dark: #0a0a0a */
+  border-bottom: 0.15em solid var(--bg);
+  border-radius: 0.06em;
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 [data-theme='dark'] .site-footer {
@@ -3676,4 +3707,27 @@ button.nav-brand {
     animation: none;
     background-position: 50% 50%;
   }
+}
+
+/* ---- Fix: footer cut off / page not scrolling to the bottom ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.page {
+  overflow-x: clip;
+}
+
+.section--footer {
+  padding-bottom: 6rem;
+}
+
+.section--footer .site-footer {
+  margin-bottom: 0;
+  padding-bottom: 0.68rem;
 }

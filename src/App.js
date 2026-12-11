@@ -694,7 +694,7 @@ function AboutSection({ onOpenCv }) {
       </div>
       <footer className="site-footer">
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
-        <span> - Verified Fr ✔</span>
+        <span> - Verified Fr <span className="verified-badge" role="img" aria-label="Verified" /></span>
       </footer>
     </section>
   );
@@ -1079,10 +1079,10 @@ function App() {
 
   const page = (
     <>
-      <div className="page" data-theme={theme} style={{ overflowX: 'hidden', width: '100%' }}>
+      <div className="page" data-theme={theme} style={{ overflowX: 'clip', width: '100%' }}>
         {!isPhoneLayout && <CustomScrollbar />}
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
-        <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
+        <main style={{ width: '100%', position: 'relative' }}>
           {showSkeleton && <HeroSkeleton hidden={heroReady} phone={isPhoneLayout} />}
           <div
             className={`app-entrance-wrapper ${heroReady ? 'entrance-ready' : 'entrance-loading'} ${entranceSettled ? 'entrance-settled' : ''}`}
