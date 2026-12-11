@@ -2790,7 +2790,7 @@ button.nav-brand {
   flex-flow: row nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 15px;
 
   position: fixed;
   bottom: 20px;
@@ -2807,7 +2807,7 @@ button.nav-brand {
   text-transform: uppercase;
   background: #181818;
   color: #f1f1f1;
-  padding: 16px 14px;
+  padding: 14px 14px;
   border-radius: 20px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
   z-index: 9999;
