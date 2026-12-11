@@ -630,7 +630,7 @@ button.nav-brand {
 
   /* Use min-height instead of fixed height so it expands if text wraps */
   min-height: auto;
-  margin-bottom: -7rem;
+  /* margin-bottom: -7rem; */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3708,26 +3708,7 @@ margin-bottom: 20px;
     background-position: 50% 50%;
   }
 }
-
-/* ---- Fix: footer cut off / page not scrolling to the bottom ---- */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.page {
-  overflow-x: clip;
-}
-
-.section--footer {
-  padding-bottom: 6rem;
-}
-
 .section--footer .site-footer {
   margin-bottom: 0;
-  padding-bottom: 0.68rem;
+  padding-bottom: 2rem;
 }
