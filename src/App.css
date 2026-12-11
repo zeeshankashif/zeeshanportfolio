@@ -1670,9 +1670,9 @@ button.nav-brand {
   max-width: 40rem;
   font-size: 0.9rem;
   line-height: 0.25;
-  /* font-weight: 500; */
+  /* font-weight: 900; */
   margin: 5px 0 1.75rem;
-  /* font-family: 'Quicksand', sans-serif; */
+  /* font-family: 'roboto', sans-serif; */
 }
 
 
@@ -3555,7 +3555,7 @@ button.nav-brand {
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   /* plain hairline, like the reference */
-  border-radius: 24px !important;
+  border-radius: 20px !important;
   overflow: hidden;
   isolation: isolate;
   background: rgba(255, 255, 255, 0.02) !important;
