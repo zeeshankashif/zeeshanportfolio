@@ -600,10 +600,10 @@ button.nav-brand {
   border: 1px solid var(--line);
 }
 
-[data-theme="light"] .pill--ghostt {
-  background: transparent;
-  color: #181818;
-  border: 1px solid var(--line);
+ .pill--ghostt {
+  background: #111111;
+  color: #ffffff;
+  border: 1.1px solid #ddddddce;
 }
 
 [data-theme="light"]::selection {
@@ -2787,9 +2787,11 @@ button.nav-brand {
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-
-    background: #e2e2e2;
-    color: #2e2e2e;
+    font-family: 'Montesserrat';
+    font-weight: 800;
+    text-transform: uppercase;
+    background: #181818;
+    color: #f1f1f1;
     padding: 10px 16px;
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
