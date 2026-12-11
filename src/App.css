@@ -600,14 +600,14 @@ button.nav-brand {
   border: 1px solid var(--line);
 }
 
- .pill--ghostt {
+ /* .pill--ghostt {
   font-family: 'Montserrat';
   text-transform: uppercase;
    padding: 0.75rem 0.9rem;
   background: #111111;
   color: #ffffff;
   border: 1.1px solid #ddddddce;
-}
+} */
 
 [data-theme="light"]::selection {
   background-color: #00bcd4;
@@ -2784,55 +2784,82 @@ button.nav-brand {
     height: 380px;
   }
 
+/* ---------- Install banner ---------- */
+.mobile-only-install {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 
-  .mobile-only-install {
-    display: flex;
-    flex-flow: row nowrap;
-    align-items: center;
-    justify-content: space-between;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 90%;
+  box-sizing: border-box;
 
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Montesserrat';
-    font-weight: 800;
-    text-transform: uppercase;
-    background: #181818;
-    color: #f1f1f1;
-    padding: 10px 16px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    z-index: 9999;
-    width: 90%;
-    max-width: 90%;
-  }
+  font-family: 'Montserrat', sans-serif;   /* was misspelled 'Montesserrat' */
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #181818;
+  color: #f1f1f1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
 
+.install-banner > span {
+  white-space: nowrap;
+}
 
+/* Button group sits on the right and only takes the space it needs */
+.banner-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;          /* was flex-grow: 1, which stretched the button */
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Higher specificity than the generic `.pill { width: 100% }` rule */
+.mobile-only-install .pill--ghostt {
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0.55rem 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  background: #111;
+  color: #fff;
+  border: 1.1px solid #ddddddce;
+}
+
+.mobile-only-install .close-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1;
+  padding: 6px 4px;
+  color: inherit;
+}
 
 
   .install-banner {
     font-size: 0.9rem;
   }
 
-  .banner-btns {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-grow: 1;
-    white-space: nowrap;
-  }
-
-  .mobile-only-install button:last-child {
-    background: transparent;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    font-weight: bold;
-    padding: 0 5px;
-    margin-left: 1px;
-    color: inherit;
-  }
+  
 
   .work-card:hover {
     border-color: var(--accent);
