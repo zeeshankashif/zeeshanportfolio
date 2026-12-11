@@ -601,6 +601,9 @@ button.nav-brand {
 }
 
  .pill--ghostt {
+  font-family: 'Montserrat';
+  text-transform: uppercase;
+   padding: 0.75rem 0.9rem;
   background: #111111;
   color: #ffffff;
   border: 1.1px solid #ddddddce;
@@ -2804,7 +2807,7 @@ button.nav-brand {
 
 
   .install-banner {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
   }
 
   .banner-btns {
