@@ -627,7 +627,7 @@ button.nav-brand {
 
   /* Use min-height instead of fixed height so it expands if text wraps */
   min-height: auto;
-  padding-bottom: 9rem;
+  margin-bottom: -7rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1808,6 +1808,121 @@ button.nav-brand {
 
   .bar-fill--grow {
     width: var(--target, 0%);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — DESKTOP & LARGE MONITORS (min-width: 969px)
+   Keeps content at ~90% width on every desktop display (laptops
+   through 23"/27" external monitors) and prevents hero wrapping.
+   ============================================================ */
+
+/* ============================================================
+   RESPONSIVE — DESKTOP & LARGE MONITORS (min-width: 969px)
+   Hero restored to the previous (larger, left-offset) layout.
+   ============================================================ */
+@media (min-width: 969px) {
+  .section {
+    padding: 5rem clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  .hero {
+    padding: 0 clamp(1.5rem, 3.5vw, 3rem) 9rem;
+  }
+
+  .section-inner {
+    width: 100%;
+    max-width: min(90vw, 2200px);
+    margin: 0 auto;
+  }
+
+  .hero-inner {
+    width: 87.5vw;
+    max-width: min(90vw, 2200px);
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: clamp(2.5rem, 5.2vw, 7rem);
+    margin: 0 auto;
+  }
+
+  .hero-skeleton .hero-copy {
+    min-width: clamp(22rem, 34vw, 34rem);
+  }
+
+  .hero-visual {
+    width: clamp(360px, 39vw, 680px) !important;
+    height: clamp(360px, 39vw, 680px) !important;
+    margin: 0;
+  }
+
+  .hero-avatar-frame,
+  .photo-wrap {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    white-space: nowrap;
+  }
+
+  .hero-sub {
+    max-width: 34rem;
+  }
+
+  .hero-ctas {
+    display: inline-grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0.58rem;
+    max-width: 100%;
+  }
+
+  .hero-ctas .pill--solid,
+  .hero-ctas .pill--ghost {
+    padding: 0.75rem 1.35rem;
+    white-space: nowrap;
+  }
+
+  .hero-ctas .pill--solidd {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    white-space: nowrap;
+    padding: 0.95rem 1rem;
+    font-size: clamp(0.65rem, 1.1vw, 1.1rem);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  #work .card-grid {
+    align-items: stretch;
+  }
+
+  #work .work-card {
+    height: 100%;
+    margin-bottom: 0;
+  }
+
+  .project-block {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 550 / 315;
+    min-height: 300px;
+  }
+
+  .project-block__body {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .mak-grid .motion-block {
+    aspect-ratio: 555 / 320;
+    min-height: 0;
+  }
+
+  .video-element {
+    width: clamp(140px, 13vw, 220px);
   }
 }
 
