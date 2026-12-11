@@ -603,7 +603,10 @@ button.nav-brand {
  .pill--ghostt {
   font-family: 'Montserrat';
   text-transform: uppercase;
-   padding: 0.75rem 0.9rem;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.8rem;
+  line-height: 1;
+  white-space: nowrap;
   background: #111111;
   color: #ffffff;
   border: 1.1px solid #ddddddce;
@@ -2812,25 +2815,39 @@ button.nav-brand {
 
 
   .install-banner {
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .install-banner__label {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
 
   .banner-btns {
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: flex-end;
+    gap: 10px;
     flex-grow: 1;
     white-space: nowrap;
   }
 
   .mobile-only-install button:last-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: none;
     outline: none;
     cursor: pointer;
     font-weight: bold;
-    padding: 0 5px;
-    margin-left: 1px;
+    font-size: 0.95rem;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin-left: 0;
     color: inherit;
   }
 

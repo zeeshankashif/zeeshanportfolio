@@ -1097,7 +1097,7 @@ function App() {
           >
             {installPrompt && (
               <div className="install-banner mobile-only-install">
-                <span>Get the App →</span>
+                <span className="install-banner__label">Get the App →</span>
                 <div className="banner-btns">
                   <button onClick={handleInstallClick} className="pill pill--ghostt">Install</button>
                   <button onClick={() => setInstallPrompt(null)} className="close-btn">✕</button>
