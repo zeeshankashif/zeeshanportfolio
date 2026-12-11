@@ -3709,6 +3709,6 @@ margin-bottom: 20px;
   }
 }
 .section--footer .site-footer {
-  margin-bottom: 0;
-  padding-bottom: 2rem;
+  margin-bottom: -50px;
+  padding-bottom: 0rem;
 }
