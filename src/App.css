@@ -1698,9 +1698,10 @@ button.nav-brand {
   margin: 4rem auto 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
-  color: #404040;
+  color: #111111;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
+  font-family: 'Montserrat';
 }
 
 [data-theme='dark'] .site-footer {
@@ -1711,7 +1712,11 @@ button.nav-brand {
   border-top: 1px solid var(--line);
   color: #ffffff;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
+  font-family: 'montserrat';
+  /* font-family: 'quicksand'; */
+
+
 }
 
 
