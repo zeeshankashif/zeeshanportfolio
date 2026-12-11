@@ -3712,3 +3712,8 @@ margin-bottom: 20px;
   margin-bottom: -50px;
   padding-bottom: 0rem;
 }
+@media (max-width: 768px) {
+  .section--footer .site-footer {
+    padding-bottom: 1.7rem;
+  }
+}
