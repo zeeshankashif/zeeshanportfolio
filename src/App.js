@@ -90,7 +90,36 @@ function scrollToId(id) {
 // copy) is still loading. Lives OUTSIDE app-entrance-wrapper on purpose: that
 // wrapper is opacity:0 while loading, so anything inside it stays invisible —
 // this sits on top of it instead and fades itself out once heroReady flips.
-function HeroSkeleton({ hidden }) {
+//
+// Phones keep the original hand-tuned bars. Desktop/tablet reuse the real
+// hero's own elements and classes with the text made transparent and a
+// shimmer painted on top (.skeleton-ghost in App.css), so every size matches
+// the real hero exactly and stays matched when the hero CSS changes.
+function HeroSkeleton({ hidden, phone }) {
+  if (phone) {
+    return (
+      <div className={`hero hero-skeleton ${hidden ? 'hero-skeleton--hidden' : ''}`} aria-hidden="true">
+        <div className="hero-inner">
+          <div className="hero-visual">
+            <div className="hero-avatar-frame skeleton-shimmer" />
+          </div>
+          <div className="hero-copy">
+            <span className="skeleton-shimmer skeleton-line skeleton-line--eyebrow" />
+            <span className="skeleton-shimmer skeleton-line skeleton-line--title-a" />
+            <span className="skeleton-shimmer skeleton-line skeleton-line--title-b" />
+            <span className="skeleton-shimmer skeleton-line skeleton-line--sub" />
+            <div className="hero-ctas">
+              <span className="skeleton-shimmer skeleton-pill" />
+              <span className="skeleton-shimmer skeleton-pill" />
+              <span className="skeleton-shimmer skeleton-pill skeleton-pill--wide" />
+              <span className="skeleton-shimmer skeleton-pill skeleton-pill--mobile-only" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`hero hero-skeleton ${hidden ? 'hero-skeleton--hidden' : ''}`} aria-hidden="true">
       <div className="hero-inner">
@@ -98,15 +127,15 @@ function HeroSkeleton({ hidden }) {
           <div className="hero-avatar-frame skeleton-shimmer" />
         </div>
         <div className="hero-copy">
-          <span className="skeleton-shimmer skeleton-line skeleton-line--eyebrow" />
-          <span className="skeleton-shimmer skeleton-line skeleton-line--title-a" />
-          <span className="skeleton-shimmer skeleton-line skeleton-line--title-b" />
-          <span className="skeleton-shimmer skeleton-line skeleton-line--sub" />
+          <p className="eyebrow hero-eyebrow skeleton-ghost skeleton-ghost--text">Portfolio</p>
+          <div className="hero-title skeleton-ghost skeleton-ghost--text">Zeeshan Kashif</div>
+          <p className="hero-sub skeleton-ghost skeleton-ghost--text">&quot; I DEVELOPE TO DOMINATE &quot;</p>
           <div className="hero-ctas">
-            <span className="skeleton-shimmer skeleton-pill" />
-            <span className="skeleton-shimmer skeleton-pill" />
-            <span className="skeleton-shimmer skeleton-pill skeleton-pill--wide" />
-            <span className="skeleton-shimmer skeleton-pill skeleton-pill--mobile-only" />
+            <span className="pill pill--solid skeleton-ghost">Experience</span>
+            <span className="pill pill--solid skeleton-ghost">Projects</span>
+            <span className="pill pill--ghost skeleton-ghost">LinkedIn</span>
+            <span className="pill pill--ghost skeleton-ghost">View CV</span>
+            <span className="pill pill--solidd skeleton-ghost">HOVER ON THE PHOTO TO ILLUMINATE MY DREAM !</span>
           </div>
         </div>
       </div>
@@ -787,7 +816,8 @@ function CustomScrollbar() {
 function App() {
 
 
-  const [theme, setTheme] = useState('light');
+  // Starts in dark mode (visitors can still switch with the nav toggle).
+  const [theme, setTheme] = useState('dark');
   const [heroRef, heroActive] = useRepeatableIntersect(0.08, '0px', true);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -1053,7 +1083,7 @@ function App() {
         {!isPhoneLayout && <CustomScrollbar />}
         <Navbar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))} />
         <main style={{ width: '100%', position: 'relative', overflow: 'hidden' }}>
-          {showSkeleton && <HeroSkeleton hidden={heroReady} />}
+          {showSkeleton && <HeroSkeleton hidden={heroReady} phone={isPhoneLayout} />}
           <div
             className={`app-entrance-wrapper ${heroReady ? 'entrance-ready' : 'entrance-loading'} ${entranceSettled ? 'entrance-settled' : ''}`}
             style={{ width: '100%' }}
