@@ -1509,6 +1509,8 @@ button.nav-brand {
 /* FIX: width is now handled entirely by .card-grid's 3-column grid above, so
    this no longer needs (or fights with) its own flex-basis/max-width. */
 .grading-card {
+  font-family: 'montserrat';
+  font-weight: 900;
   padding: 0 !important;
   overflow: hidden;
   position: relative;
