@@ -65,7 +65,7 @@ const COLOR_GRADING = [
   { id: 6, title: 'BMW WRT RACING', before: 'wr.avif', after: 'wrs.avif' },
   { id: 7, title: '911 vs 296', before: '911.avif', after: '911s.avif' },
   { id: 8, title: 'VENOM HAZE', before: 'uy.avif', after: 'er.avif' }, 
-  { id: 9, title: 'Roxy Dino', before: 'rox.avif', after: 'roxs.avif' },
+  { id: 9, title: 'ROXY DINO', before: 'rox.avif', after: 'roxs.avif' },
   { id: 10,title: 'Nature', before: 'nat.avif', after: 'nats.avif' },
   { id: 11,title: 'Yellow Warbler', before: 'yell.avif', after: 'yells.avif' },
   { id: 12,title: 'V4', before: 'hom.avif', after: 'homs.avif' },
