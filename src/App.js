@@ -155,10 +155,10 @@ function HeroSkeleton({ hidden, phone }) {
    Tweak the whole look from this one object:
 ------------------------------------------------------------ */
 const GLASS = {
-  refraction: 50,   // max px the scene is pulled at the rim (bigger = more stretch / warp)
+  refraction: 55,   // max px the scene is pulled at the rim (bigger = more stretch / warp)
   bezel: 10,        // depth of the curved lens in px (auto-capped to half the nav height)
   bulge: 0.3,       // extra magnification across the whole pane (0 = rim only)
-  dispersion: 0.07, // thin colour fringe on contours (0 = none, 0.2 = very rainbow)
+  dispersion: 0.06, // thin colour fringe on contours (0 = none, 0.2 = very rainbow)
   frost: 0.4,       // softening only, keeps the glass clear
 };
 const GLASS_FILTER_ID = 'zx-real-glass';
