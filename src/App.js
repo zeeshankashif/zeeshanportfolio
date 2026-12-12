@@ -61,15 +61,15 @@ const COLOR_GRADING = [
   { id: 2, title: 'Cars', before: 'cat.avif', after: 'cts.avif' },
   { id: 3, title: 'Alcedo Atthis', before: 'bir.avif', after: 'birs.avif' },
   { id: 4, title: 'BMW M4 G82', before: 'm482.avif', after: 'm482s.avif' },
-  { id: 5, title: 'VENOM HAZE', before: 'uy.avif', after: 'er.avif' },
+  { id: 5, title: 'Porsche 911 GT3 RS', before: 'pit.avif', after: 'pits.avif' },
   { id: 6, title: 'BMW WRT RACING', before: 'wr.avif', after: 'wrs.avif' },
   { id: 7, title: '911 vs 296', before: '911.avif', after: '911s.avif' },
-  { id: 8, title: 'Porsche 911 GT3 RS', before: 'pit.avif', after: 'pits.avif' },
-  { id: 9, title: 'Roxy Dino', before: 'rox.avif', after: 'roxs.avif' },
-  { id: 10, title: 'Nature', before: 'nat.avif', after: 'nats.avif' },
-  { id: 11, title: 'Yellow Warbler', before: 'yell.avif', after: 'yells.avif' },
-  { id: 12, title: 'V4', before: 'hom.avif', after: 'homs.avif' },
+  { id: 8, title: 'VENOM HAZE', before: 'uy.avif', after: 'er.avif' },  { id: 9, title: 'Roxy Dino', before: 'rox.avif', after: 'roxs.avif' },
+  { id: 10,title: 'Nature', before: 'nat.avif', after: 'nats.avif' },
+  { id: 11,title: 'Yellow Warbler', before: 'yell.avif', after: 'yells.avif' },
+  { id: 12,title: 'V4', before: 'hom.avif', after: 'homs.avif' },
 ];
+
 
 // Lenis settings for desktop only (phones use native scrolling)
 const DESKTOP_LENIS_OPTIONS = { lerp: 0.14, duration: 1.2, syncTouch: false };
