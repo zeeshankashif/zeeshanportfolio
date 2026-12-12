@@ -1037,7 +1037,6 @@ button.nav-brand {
    ============================================================ */
 /* —— Project link blocks (image + overlay) —— */
 .section-leadd {
-
   align-items: center;
   text-align: center;
   margin: 0 0 2rem;
@@ -3687,7 +3686,7 @@ margin-bottom: 20px;
 
 .page[data-theme="dark"] .nav-glass .nav-links a,
 .page[data-theme="dark"] .nav-glass .nav-brand {
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  text-shadow: none !important;
   color: #ffffff !important;
 }
 
