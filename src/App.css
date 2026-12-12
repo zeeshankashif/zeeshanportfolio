@@ -2873,7 +2873,6 @@ margin-bottom: 20px;
 
 /* Higher specificity than the generic `.pill { width: 100% }` rule */
 .mobile-only-install .pill--ghostt {
-  margin-top: 20px;
   width: auto;
   margin-right: 4px;
   flex: 0 0 auto;
