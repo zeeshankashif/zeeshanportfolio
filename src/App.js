@@ -633,7 +633,7 @@ function GradingSection() {
   );
 }
 
-function AboutSection({ onOpenCv }) {
+function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstall }) {
   const [ref, active] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
 
   const isFreelancer = typeof window !== 'undefined' &&
@@ -695,6 +695,16 @@ function AboutSection({ onOpenCv }) {
       <footer className="site-footer">
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
         <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
+
+        {installPrompt && (
+          <div className="install-banner mobile-only-install">
+            <span>Get the App</span>
+            <div className="banner-btns">
+              <button onClick={onInstallClick} className="pill pill--ghostt">Install</button>
+              <button onClick={onDismissInstall} className="close-btn">✕</button>
+            </div>
+          </div>
+        )}
       </footer>
     </section>
   );
@@ -1095,16 +1105,6 @@ function App() {
               }
             }}
           >
-            {installPrompt && (
-              <div className="install-banner mobile-only-install">
-                <span>Get the App →</span>
-                <div className="banner-btns">
-                  <button onClick={handleInstallClick} className="pill pill--ghostt">Install</button>
-                  <button onClick={() => setInstallPrompt(null)} className="close-btn">✕</button>
-                </div>
-              </div>
-            )}
-
             <section id="home" className="hero" ref={heroRef}>
               <div className={`hero-inner reveal ${heroReady ? 'reveal--in' : ''}`}>
                 <div ref={maskContainerRef} onMouseMove={handleHeroMouseMove} onMouseEnter={() => setIsHeroHovered(true)} onMouseLeave={() => setIsHeroHovered(false)} className="hero-visual" style={{ position: 'relative' }}>
@@ -1154,7 +1154,12 @@ function App() {
             <MAKSection />
             <GradingSection />
             <div className="section-divider" aria-hidden="true" />
-            <AboutSection onOpenCv={() => setIsCvOpen(true)} />
+            <AboutSection
+              onOpenCv={() => setIsCvOpen(true)}
+              installPrompt={installPrompt}
+              onInstallClick={handleInstallClick}
+              onDismissInstall={() => setInstallPrompt(null)}
+            />
           </div>
         </main>
 

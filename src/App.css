@@ -282,6 +282,7 @@ button.nav-brand {
 .nav-links a {
   color: var(--silver);
   text-decoration: none;
+  /* font-family: 'Montserrat', sans-serif; */
   font-weight: 900;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
@@ -996,6 +997,7 @@ button.nav-brand {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
   font-weight: 800;
+  transition: color 0.2s ease;
 }
 
 .work-card p {
@@ -1018,6 +1020,16 @@ button.nav-brand {
   transform: translateY(-5px);
   transition: transform 0.2s ease, border-color 0.2s ease;
   cursor: pointer !important;
+}
+
+[data-theme="light"] .work-card:hover h3,
+[data-theme="light"] .work-card:hover p {
+  color: #181818;
+}
+
+[data-theme="dark"] .work-card:hover h3,
+[data-theme="dark"] .work-card:hover p {
+  color: #ffffff;
 }
 
 /* ============================================================
@@ -2817,7 +2829,10 @@ margin-bottom: 20px;
     height: 380px;
   }
 
-/* ---------- Install banner ---------- */
+/* ---------- Install banner ----------
+   Sits in normal document flow, as the last element inside the
+   site footer, so it always renders beneath the footer content
+   (©2026 ZEXAN - Verified) instead of floating over it. */
 .mobile-only-install {
   display: flex;
   flex-flow: row nowrap;
@@ -2825,13 +2840,10 @@ margin-bottom: 20px;
   justify-content: space-between;
   gap: 10px;
 
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 90%;
+  width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
+  margin: 1.5rem 0 0;
 
   font-family: 'Montserrat', sans-serif;   /* was misspelled 'Montesserrat' */
   font-weight: 800;
@@ -2843,7 +2855,6 @@ margin-bottom: 20px;
   padding: 14px 14px;
   border-radius: 20px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-  z-index: 9999;
 }
 
 .install-banner > span {
@@ -2862,6 +2873,7 @@ margin-bottom: 20px;
 
 /* Higher specificity than the generic `.pill { width: 100% }` rule */
 .mobile-only-install .pill--ghostt {
+  margin-top: 20px;
   width: auto;
   margin-right: 4px;
   flex: 0 0 auto;
@@ -2873,7 +2885,7 @@ margin-bottom: 20px;
   text-transform: uppercase;
   background: #111;
   color: #fff;
-  border: 1.1px solid #ddddddce;
+  border: 1px solid #ddddddce;
 }
 
 .mobile-only-install .close-btn {
@@ -2882,7 +2894,7 @@ margin-bottom: 20px;
   outline: none;
   cursor: pointer;
   font-size: 1rem;
-  font-weight: bold;
+  font-weight: 999;
   line-height: 1;
   padding: 6px 4px;
   color: inherit;
@@ -3726,6 +3738,8 @@ margin-bottom: 20px;
    shift and every other .pill--solid is completely unaffected. */
 @media (max-width: 768px) {
   .pill--toggle-all {
+    background: var(--accent);
+    color: #ffffff;
       position: relative;
       z-index: 1;
     font-size: 1rem;
