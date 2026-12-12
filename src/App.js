@@ -624,7 +624,7 @@ function GradingSection() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'left', marginTop: '20px', marginBottom: '-50px' }}>
-          <button className="pill pill--solid" onClick={toggleAll}>
+          <button className="pill pill--solid pill--toggle-all" onClick={toggleAll}>
             {globalShowAfter ? 'RAW THEM ALL' : 'GRADE THEM ALL'}
           </button>
         </div>
@@ -694,7 +694,7 @@ function AboutSection({ onOpenCv }) {
       </div>
       <footer className="site-footer">
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
-        <span> - Verified Fr <span className="verified-badge" role="img" aria-label="Verified" /></span>
+        <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
       </footer>
     </section>
   );
