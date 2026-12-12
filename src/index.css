@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap');
+/* Google Fonts (Inter, Michroma, Montserrat, Quicksand) now loaded via a
+   single <link> in public/index.html instead of an @import here — see
+   that file for why. */
 
 *,
 *::before,

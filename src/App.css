@@ -1,10 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Michroma&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=BBH+Hegarty&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Goldman:wght@400;700&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilita+One&family=Linefont:wght@4..1000&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tirra:wght@400;500;600;700;800;900&display=swap");
-
-/* NOTE: the 4th @import in your pasted file contained corrupted "<PASSWORD>"
-   placeholders. Replaced with a clean equivalent that adds Poppins. */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* Michroma, Montserrat and Quicksand (the only families actually used
+   anywhere in this stylesheet) are now loaded via a single <link> in
+   public/index.html, combined with Inter — see that file. The previous
+   4 @imports here pulled in ~11 unused families (Archivo Black, Bebas
+   Neue, Cinzel, Libre Franklin, Lilita One, Raleway, Roboto, Goldman,
+   Linefont, Tirra, Poppins, BBH Hegarty) across duplicated requests. */
 
 @font-face {
   font-family: 'Vampire Wars';
@@ -71,26 +70,50 @@
 
 
 
-/* Stable Entrance Animations */
+/* Stable Entrance Animations
+   The blur used to sit on .app-entrance-wrapper, which wraps every section
+   on the page (not just the hero), so the browser had to rasterize/blur the
+   full document height on every load even though only the hero is visible.
+   Scoped below to .hero-inner instead — same visual effect, a fraction of
+   the paint area. The wrapper keeps the cheap, GPU-composited transform and
+   opacity, which is fine at full-page size. */
 .app-entrance-wrapper {
-  will-change: transform, filter, opacity;
+  will-change: transform, opacity;
   width: 100%;
 }
 
 .entrance-loading {
-  filter: blur(25px);
   transform: translate3d(0, 30px, 0);
   opacity: 0;
 }
 
 .entrance-ready {
-  filter: blur(0px);
   transform: translate3d(0, 0px, 0);
   opacity: 1;
   transition:
-    filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
     transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Entrance blur, scoped to the hero only */
+.app-entrance-wrapper.entrance-loading .hero-inner {
+  filter: blur(25px);
+  will-change: filter;
+}
+
+.app-entrance-wrapper.entrance-ready .hero-inner {
+  filter: blur(0px);
+  transition: filter 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Releases the GPU composite layer once the entrance is fully settled
+   (entranceSettled in App.js) instead of holding will-change forever. */
+.app-entrance-wrapper.entrance-settled {
+  will-change: auto;
+}
+
+.app-entrance-wrapper.entrance-settled .hero-inner {
+  will-change: auto;
 }
 
 /* —— Hero skeleton (pre-loader) ——
