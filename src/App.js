@@ -633,7 +633,7 @@ function GradingSection() {
   );
 }
 
-function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstall }) {
+function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstall, isInstallClosing }) {
   const [ref, active] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
 
   const isFreelancer = typeof window !== 'undefined' &&
@@ -697,7 +697,7 @@ function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstal
         <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
 
         {installPrompt && (
-          <div className="install-banner mobile-only-install">
+          <div className={`install-banner mobile-only-install ${isInstallClosing ? 'install-banner--closing' : ''}`}>
             <span>Get the App</span>
             <div className="banner-btns">
               <button onClick={onInstallClick} className="pill pill--ghostt">Install</button>
@@ -830,6 +830,8 @@ function App() {
   const [theme, setTheme] = useState('dark');
   const [heroRef, heroActive] = useRepeatableIntersect(0.08, '0px', true);
   const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstallClosing, setIsInstallClosing] = useState(false);
+  const installClosingRef = useRef(false);
   const [isMobile, setIsMobile] = useState(false);
   // Decided once on load: phones skip Lenis entirely and use native scrolling.
   const [isPhoneLayout] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -1078,6 +1080,20 @@ function App() {
     mouseY.set(e.clientY - rect.top);
   };
 
+  // Plays the 0.3s collapse (see .mobile-only-install in App.css), THEN
+  // removes the banner, so the footer eases down instead of the page
+  // jumping the instant the banner leaves the DOM.
+  const handleDismissInstall = useCallback(() => {
+    if (installClosingRef.current) return; // ignore repeat clicks while closing
+    installClosingRef.current = true;
+    setIsInstallClosing(true);
+    setTimeout(() => {
+      setInstallPrompt(null);
+      setIsInstallClosing(false);
+      installClosingRef.current = false;
+    }, 300);
+  }, []);
+
   const handleInstallClick = async () => {
     if (!installPrompt) return;
     installPrompt.prompt();
@@ -1158,7 +1174,8 @@ function App() {
               onOpenCv={() => setIsCvOpen(true)}
               installPrompt={installPrompt}
               onInstallClick={handleInstallClick}
-              onDismissInstall={() => setInstallPrompt(null)}
+              onDismissInstall={handleDismissInstall}
+              isInstallClosing={isInstallClosing}
             />
           </div>
         </main>

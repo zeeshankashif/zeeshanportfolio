@@ -1790,6 +1790,24 @@ margin-bottom: 20px;
   display: none;
 }
 
+/* Smoothly collapses the banner's own space when it's dismissed, so the
+   footer above it eases down instead of the page jumping the instant the
+   banner is removed from the DOM. */
+.mobile-only-install {
+  overflow: hidden;
+  max-height: 160px;
+  transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
+}
+
+.mobile-only-install.install-banner--closing {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+
 /* ============================================================
    MISC UTILITIES
    ============================================================ */
