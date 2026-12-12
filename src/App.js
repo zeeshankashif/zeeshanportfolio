@@ -8,6 +8,8 @@ import { ReactLenis } from 'lenis/react';
 // ThumbHash placeholders (Projects section only)
 import { thumbHashToDataURL } from 'thumbhash';
 import PROJECT_THUMBHASHES from './projectThumbhashes';
+// Vercel Web Analytics
+import { Analytics } from '@vercel/analytics/react';
 
 // Skeleton timing (ms)
 const SKELETON_DELAY_MS = 150;   // hero ready before this -> skeleton never appears (e.g. cached refresh)
@@ -1213,11 +1215,17 @@ function App() {
     </>
   );
 
-  if (isPhoneLayout) return page;
+  if (isPhoneLayout) return (
+    <>
+      {page}
+      <Analytics />
+    </>
+  );
 
   return (
     <ReactLenis root options={DESKTOP_LENIS_OPTIONS}>
       {page}
+      <Analytics />
     </ReactLenis>
   );
 }
