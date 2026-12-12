@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import './App.css';
+import { Analytics } from "@vercel/analytics/react";
 import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
 import { useMotionValue, useSpring } from 'framer-motion';
 // 1. Re-imported Lenis for desktop premium scroll physics
@@ -1208,6 +1209,7 @@ function App() {
           </div>
         )}
       </div>
+      <Analytics />
     </>
   );
 
