@@ -21,13 +21,13 @@
 
 .sleepy-cat {
   --cat-width: clamp(180px, 19vw, 210px);
-  --z-top: 40%;     /* where the z's start, from the top (bigger = lower) */
-  --z-left: 64%;    /* ...and from the left (smaller = closer) */
+  --z-top: 40%;         /* where the z's start, from the top (bigger = lower) */
+  --z-left: 64%;        /* ...and from the left (smaller = closer) */
   --cat-nudge: -25.5px; /* fine-tune: + moves the cat up, - moves it down */
 
   position: absolute;
   right: 90px;
-  bottom: calc(100% + var(--cat-nudge));  /* sits on the footer's top border, whatever the footer height */
+  bottom: calc(100% + var(--cat-nudge)); /* sits on the footer's top border, whatever the footer height */
   width: var(--cat-width);
   padding: 0;
   border: 0;
@@ -121,14 +121,16 @@
    then a 0.5s pause before the 2.5s cycle repeats */
 .sleepy-cat__zzz span:nth-child(2) { animation-delay: 0.8s; }
 .sleepy-cat__zzz span:nth-child(3) { animation-delay: 1.6s; }
+
 @keyframes cat-z {
-  0%     { opacity: 0;    transform: translate(0, 0)        scale(0.5)  rotate(-10deg); }
-  9.6%   { opacity: 1;    transform: translate(9px, -8px)   scale(0.7)  rotate(4deg); }
-  21.6%  { opacity: 0.95; transform: translate(20px, -18px) scale(0.85) rotate(-4deg); }
-  33.6%  { opacity: 0.6;  transform: translate(33px, -29px) scale(1)    rotate(8deg); }
+  0%     { opacity: 0;    transform: translate(0, 0)         scale(0.5)  rotate(-10deg); }
+  9.6%   { opacity: 1;    transform: translate(9px, -8px)    scale(0.7)  rotate(4deg); }
+  21.6%  { opacity: 0.95; transform: translate(20px, -18px)  scale(0.85) rotate(-4deg); }
+  33.6%  { opacity: 0.6;  transform: translate(33px, -29px)  scale(1)    rotate(8deg); }
   48%,
-  100%   { opacity: 0;    transform: translate(48px, -40px) scale(1.15) rotate(12deg); }
+  100%   { opacity: 0;    transform: translate(48px, -40px)  scale(1.15) rotate(12deg); }
 }
+
 @media (max-width: 768px) {
   .sleepy-cat {
     --cat-width: 96px;
@@ -138,19 +140,19 @@
   }
 
   .sleepy-cat__zzz span {
-    font-size: 18px;                 /* was 21px */
-    animation-name: cat-z-mobile;    /* keeps your speed and delays */
+    font-size: 18px;               /* was 21px */
+    animation-name: cat-z-mobile;  /* keeps your speed and delays */
   }
 }
 
 /* phones: less height, more sideways drift */
 @keyframes cat-z-mobile {
-  0%     { opacity: 0;    transform: translate(0, 0)        scale(0.6)  rotate(-10deg); }
-  9.6%   { opacity: 1;    transform: translate(6px, -5px)   scale(0.75) rotate(4deg); }
-  21.6%  { opacity: 0.95; transform: translate(13px, -12px) scale(0.9)  rotate(-4deg); }
-  33.6%  { opacity: 0.6;  transform: translate(22px, -19px) scale(1)    rotate(8deg); }
+  0%     { opacity: 0;    transform: translate(0, 0)         scale(0.6)  rotate(-10deg); }
+  9.6%   { opacity: 1;    transform: translate(6px, -5px)    scale(0.75) rotate(4deg); }
+  21.6%  { opacity: 0.95; transform: translate(13px, -12px)  scale(0.9)  rotate(-4deg); }
+  33.6%  { opacity: 0.6;  transform: translate(22px, -19px)  scale(1)    rotate(8deg); }
   48%,
-  100%   { opacity: 0;    transform: translate(32px, -26px) scale(1.15) rotate(12deg); }
+  100%   { opacity: 0;    transform: translate(32px, -26px)  scale(1.15) rotate(12deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,11 +165,12 @@
   .sleepy-cat__zzz span:nth-child(2) { transform: translate(10px, -14px) scale(1.2); }
   .sleepy-cat__zzz span:nth-child(3) { transform: translate(22px, -30px) scale(1.4); }
 }
+
 @media (max-width: 768px) {
   .section--footer .site-footer.has-sleepy-cat {
-  position: relative;
-  margin-top: 6rem;
-}
+    position: relative;
+    margin-top: 6rem;
+  }
 }
 
 /* —— "let me eep" —— */
@@ -178,9 +181,7 @@
   display: flex;
   white-space: nowrap;
   font-family: 'Purrfect', cursive;
-  /* font-weight: 800; */
   font-size: 40px;
-   /* transform: translate(-50%, 0) rotate(-9deg); */
   line-height: 1.5;
   pointer-events: none;
   opacity: 0;
@@ -205,31 +206,42 @@
 .sleepy-cat__glyph {
   display: inline-block;
   color: #f1f1f1;
-  text-shadow: 0 0 8px rgba(190, 225, 255, 0.45);  
+  text-shadow: 0 0 8px rgba(190, 225, 255, 0.45);
   animation: eep-liquid 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * -0.18s);
 }
 
+/* Wave only moves transform (no colour), so it is cheap to run */
 @keyframes eep-liquid {
-  0%, 100% { color: #f1f1f1; transform: translateY(1px)  scale(1.06, 0.94); }
-  33%      { color: #f1f1f1; transform: translateY(-2px) scale(0.97, 1.05); }
-  66%      { color: #f1f1f1; transform: translateY(-3px) scale(0.95, 1.07); }
+  0%, 100% { transform: translateY(1px)  scale(1.06, 0.94); }
+  33%      { transform: translateY(-2px) scale(0.97, 1.05); }
+  66%      { transform: translateY(-3px) scale(0.95, 1.07); }
 }
 
 .page[data-theme='light'] .sleepy-cat__glyph {
   text-shadow: none;
-  animation-name: eep-liquid-light;
   color: #181818;
-}
-
-@keyframes eep-liquid-light {
-  0%, 100% { color: #181818; transform: translateY(1px)  scale(1.06, 0.94); }
-  33%      { color: #181818; transform: translateY(-2px) scale(0.97, 1.05); }
-  66%      { color: #181818; transform: translateY(-3px) scale(0.95, 1.07); }
 }
 
 @media (max-width: 768px) {
   .sleepy-cat__say { font-size: 14px; }
+}
+
+/* —— Performance: pause motion that nobody can see ——
+   Asleep: the text is hidden, so the wave is paused.
+   Awake: the z's are fading out, so they are paused where they are.
+   Offscreen: everything is paused (set by IntersectionObserver in SleepyCat.js). */
+.sleepy-cat:not(.is-awake) .sleepy-cat__glyph {
+  animation-play-state: paused;
+}
+
+.sleepy-cat.is-awake .sleepy-cat__zzz span {
+  animation-play-state: paused;
+}
+
+.sleepy-cat.is-offscreen .sleepy-cat__zzz span,
+.sleepy-cat.is-offscreen .sleepy-cat__glyph {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
