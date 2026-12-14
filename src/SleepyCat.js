@@ -9,7 +9,7 @@ import catAwake from './assets/siteawake.png';
 const PHRASES = [
   'Let me eep',
   'shh, eeping',
-  'Five more min',
+  '5 more min',
   'Meow you!',
   'Snoozzzing...',
   "I'm Tired",
