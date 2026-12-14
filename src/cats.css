@@ -1,0 +1,222 @@
+/* ================================================================
+   CATS  -  everything about the cats is in this one file.
+
+   1. Change a PICTURE  ->  section 1
+   2. Change SIZE or COLOUR for all cats  ->  section 2
+   3. You don't need to touch section 3.
+   ================================================================ */
+
+
+/* ================================================================
+   1. ONE BLOCK PER SECTION
+   You can add any of these lines inside a block:
+     --cat-scale: 1.2;       bigger (1.2) or smaller (0.8)
+     --cat-dark:  #00dcf6;   colour in dark mode
+     --cat-light: #00bcd4;   colour in light mode
+   ================================================================ */
+
+/* Hero */
+#home {
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --cat-image: url('./assets/hero.webp');
+}
+
+/* Skills in Motion */
+#experience {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --eyebrow-cats: none;     
+  --cat-image: url('./assets/skills.webp');
+  --cat-scale: 1.3;   /* cat.webp has empty space around it */
+}
+
+/* Work */
+#work {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --cat-image: url('./assets/work.webp');
+  --eyebrow-cats: none;     /* hides Work's title cat */
+}
+
+/* Projects */
+#projects {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --eyebrow-cats: none;     /* hides Work's title cat */
+  --cat-image: url('./assets/platform.webp');
+}
+
+/* Color Grading */
+#grading {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --eyebrow-cats: none;     /* hides Work's title cat */
+  --cat-image: url('./assets/grading.webp');   
+}
+
+/* About */
+#about {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+   --eyebrow-cats: none;   /* hides Work's label cat */
+
+  --cat-image: url('./assets/site.webp');
+}
+
+/* Animated Sites */
+#motion {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+  --cat-image: url('./assets/cat.webp');
+  --cat-scale: 1.3;
+     --eyebrow-cats: none;   /* hides Work's label cat */
+  --title-cats: none;     /* hides Work's title cat */
+}
+
+/* Website Redesign */
+#mak {
+  
+  --eyebrow-cats: none;   
+  --title-cats:none;
+     --eyebrow-cats: none;   /* hides Work's label cat */
+  --title-cats: none;     /* hides Work's title cat */
+  --cat-image: url('./assets/cat.webp');
+  --cat-scale: 1.3;
+}
+
+
+/* ================================================================
+   2. SETTINGS FOR ALL CATS
+   ================================================================ */
+.page {
+  /* SHOW / HIDE:  inline-block = show,  none = hide */
+  --eyebrow-cats: inline-block;
+  --title-cats: inline-block;
+
+  --eyebrow-cat-size: 28px;    /* cats next to the small labels */
+  --title-cat-size: 1.6em;     /* cats next to the big titles */
+
+  --cat-dark: #f1f1f1;         /* colour in dark mode */
+  --cat-light: #191919;        /* colour in light mode */
+}
+
+/* phones */
+@media (max-width: 480px) {
+  .page {
+    --eyebrow-cat-size: 3em;
+    --title-cat-size: 1.2em;
+  }
+}
+
+/* phones: "Website Redesign" is long, so its cat is smaller */
+@media (max-width: 768px) {
+  #experience {
+    --cat-scale: 1;
+    --title-cats: none;
+  }
+  #mak {
+    --cat-scale: 1;
+    --title-cat-size: 0.6em;
+  }
+}
+
+/* very small phones: keeps the hero cat on screen */
+@media (max-width: 360px) {
+  #home {
+    --title-cat-size: 0.7em;
+  }
+}
+
+
+/* ================================================================
+   3. HOW IT WORKS  (no need to edit)
+   The cats take up no space, so your layout does not move.
+   ================================================================ */
+.eyebrow:not(.skeleton-ghost)::after,
+.eyebrows::after,
+.section-title > span::after,
+.section-titles > span::after,
+.hero-title:not(.skeleton-ghost)::after {
+  content: '';
+  position: absolute;
+  display: var(--show);
+  width: var(--w);
+  height: calc(var(--w) * 0.76);
+  margin-left: 9px;
+  margin-top: calc(0.44em - var(--w) * 0.38);
+  background-color: var(--cat-dark);
+  -webkit-mask: var(--cat-image) center / contain no-repeat;
+  mask: var(--cat-image) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.eyebrow::after,
+.eyebrows::after {
+  --show: var(--eyebrow-cats);
+  --w: calc(var(--eyebrow-cat-size) * var(--cat-scale, 1));
+}
+
+.section-title > span::after,
+.section-titles > span::after,
+.hero-title::after {
+  --show: var(--title-cats);
+  --w: calc(var(--title-cat-size) * var(--cat-scale, 1));
+}
+
+[data-theme='light'] .eyebrow::after,
+[data-theme='light'] .eyebrows::after,
+[data-theme='light'] .section-title > span::after,
+[data-theme='light'] .section-titles > span::after,
+[data-theme='light'] .hero-title::after {
+  background-color: var(--cat-light) !important;
+}
+
+
+/* ================================================================
+   4. FOOTER CAT  (the big one sitting on the footer line)
+   ================================================================ */
+.footer-cat {
+  --cat-image: url('./assets/site.webp');
+  --size: clamp(70px, 14vw, 250px);   /* how big */
+  --from-right: 4vw;                   /* move left / right */
+  --sink: 0.121;                        /* bigger = lower, smaller = higher */
+
+  position: absolute;
+  right: var(--from-right);
+  bottom: calc(100% - var(--size) * var(--sink));
+  width: var(--size);
+  height: calc(var(--size) * 0.76);
+  background-color: var(--cat-dark);
+  -webkit-mask: var(--cat-image) center bottom / contain no-repeat;
+  mask: var(--cat-image) center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+[data-theme='light'] .footer-cat {
+  background-color: var(--cat-light);
+}
+[data-theme='dark'] .footer-cat {
+  background-color: #eeeeee ;
+}
+
+.site-footer {
+  position: relative;   /* lets the cat sit on this line */
+}
+
+@media (max-width: 768px) {
+  .footer-cat {
+    --size: 4.5rem;
+    --sink:0.12;
+  }
+  
+  [data-theme='dark'] .footer-cat {
+  background-color: #f1f1f1;
+}
+}

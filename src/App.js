@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import './App.css';
+import './cats.css';
+import SleepyCat from './SleepyCat';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useRepeatableIntersect } from './hooks/useRepeatableIntersect';
@@ -335,7 +337,7 @@ function ExperienceSection() {
     <section id="experience" className="section section--tight" ref={ref}>
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrow">Experience</p>
-        <h2 className="section-title">Skills in Motion</h2>
+        <h2 className="section-title"><span>Skills in Motion</span></h2>
         <div className="chart-card glass-panel">
           <div className="bar-chart" role="list">
             {EXPERIENCE.map((row) => (
@@ -380,7 +382,7 @@ function WorkSection() {
     <section id="work" className="section" ref={ref}>
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrow">Work</p>
-        <h2 className="section-title">How I build</h2>
+        <h2 className="section-title"><span>How I build</span></h2>
         <div className="card-grid">
           {WORK_ITEMS.map((item, i) => (
             <article
@@ -420,7 +422,7 @@ function ProjectsSection() {
     <section id="projects" className="section" ref={ref}>
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrow">Projects</p>
-        <h2 className="section-title">Platforms</h2>
+        <h2 className="section-title"><span>Platforms</span></h2>
         <p className="section-leadd">Better Experience on Desktop</p>
         <div className="project-grid">
           {PROJECTS.map((p, i) => (
@@ -464,7 +466,7 @@ function MotionSection() {
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrows">SCROLL TRIGGER</p>
 
-        <h2 className="section-titles">ANIMATED SITES</h2>
+        <h2 className="section-titles"><span>ANIMATED SITES</span></h2>
         <div className="motion-grid">
           {MOTION.map((p, i) => (
             <a
@@ -504,7 +506,7 @@ function MAKSection() {
       <div className={`section-inner reveal ${active ? 'reveal--in' : ''}`}>
         <p className="eyebrows">BEFORE VS AFTER</p>
 
-        <h2 className="section-titles">Website Redesign</h2>
+        <h2 className="section-titles"><span>Website Redesign</span></h2>
         <div className="mak-grid">
           {MAK.map((p, i) => (
             <a
@@ -599,7 +601,7 @@ function GradingSection() {
       <div className={`section-inner reveal ${sectionActive ? 'reveal--in' : ''}`}>
         <p className="eyebrow">here i&apos;ve showcased my side skill</p>
         <div className="flex items-center gap-3">
-          <h2 className="section-title">Color Grading</h2>
+          <h2 className="section-title"><span>Color Grading</span></h2>
           <video autoPlay loop muted playsInline className="video-element">
             <source src="video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
@@ -695,7 +697,8 @@ function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstal
           <button type="button" className="pill pill--ghost" onClick={onOpenCv}>View CV</button>
         </div>
       </div>
-      <footer className="site-footer">
+      <footer className="site-footer has-sleepy-cat">
+        <SleepyCat />
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
         <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
 

@@ -47,11 +47,11 @@
   --card: #111111;
   --card-border: rgba(124, 124, 124, 0.418);
   --shadow: none;
-  --accent: #00ddf6;
-  --btn-solid-bg: #00ddf6e4;
+  --accent: #00dcf6;
+  --btn-solid-bg: #00dcf6e4;
   --btn-solid-fg: #ffffff;
   --bar-fill-a: #00bcd1f5;
-  --bar-fill-b: #00ddf6;
+  --bar-fill-b: #00dcf6;
 
   --skeleton-base: #1c1c1c;
   --skeleton-hi: #343434;
@@ -67,6 +67,7 @@
   padding-top: var(--nav-height) !important;
 }
 
+/* c200fb the goated purple */
 
 
 
@@ -3234,7 +3235,6 @@ margin-bottom: 20px;
 
 
   .site-footer {
-
     max-width: 100%;
     margin: 4rem auto 0;
     padding-top: 1.5rem;
@@ -3245,7 +3245,6 @@ margin-bottom: 20px;
   }
 
   [data-theme='dark'] .site-footer {
-
     max-width: 100%;
     margin: 4rem auto 0;
     padding-top: 1.5rem;
@@ -3769,6 +3768,7 @@ margin-bottom: 20px;
 @media (max-width: 768px) {
   .section--footer .site-footer {
     padding-bottom: 2rem;
+    
   }
 }
 
@@ -3784,7 +3784,7 @@ margin-bottom: 20px;
       z-index: 1;
     font-size: 1rem;
   }
-
+.page[data-theme="light"] .pill--toggle-all { background: #181818; color: #ffffff; }
   /* .pill--toggle-all::before {
     content: '';
     position: absolute;
