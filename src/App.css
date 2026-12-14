@@ -1929,9 +1929,10 @@ margin-bottom: 20px;
     width: 87.5vw;
     max-width: min(90vw, 2200px);
     grid-template-columns: auto auto;
-    justify-content: start;
+    justify-content: center;
     gap: clamp(2.5rem, 5.2vw, 7rem);
     margin: 0 auto;
+     translate: -2.5vw 0;
   }
 
   .hero-visual {
