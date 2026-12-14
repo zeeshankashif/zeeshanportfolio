@@ -204,7 +204,7 @@
 .sleepy-cat__glyph {
   display: inline-block;
   color: #f1f1f1;
-  text-shadow: 0 0 8px rgba(190, 225, 255, 0.45);  
+  text-shadow: 0 0px 12px #00bdd296;  
   animation: eep-liquid 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * -0.18s);
 }
