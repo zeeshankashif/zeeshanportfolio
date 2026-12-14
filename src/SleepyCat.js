@@ -15,7 +15,8 @@ const PHRASES = [
   "I'm Tired",
   "I'm no wakin",
   'You Potato!',
-  'Paw Off!'
+  'Paw Off!',
+  "I'k where u epp",
 ];
 
 const ARC_TILT = 16;   // degrees the end letters lean (bigger = rounder curve)
