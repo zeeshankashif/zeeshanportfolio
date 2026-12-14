@@ -16,7 +16,7 @@ const PHRASES = [
   "I'm no wakin",
   'You Potato!',
   'Paw Off!',
-  "I'k where u epp",
+  "I'k where u eep",
   'Send Snacks',
 ];
 
