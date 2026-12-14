@@ -13,12 +13,12 @@ const PHRASES = [
   'Meow you!',
   'Snoozzzing...',
   "I'm Tired",
-  "I'm no wakin",
+  "I'm no waky",
   'You Potato!',
   'Paw Off!',
   "I'k where u eep",
   'Send Snacks',
-];
+  ];
 
 const ARC_TILT = 16;   // degrees the end letters lean (bigger = rounder curve)
 const ARC_DROP = 0.5;  // how far the end letters sit lower, in em (bigger = deeper arch)
