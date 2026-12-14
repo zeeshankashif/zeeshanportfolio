@@ -332,10 +332,10 @@ button.nav-brand {
 
 [data-theme='dark'] .nav-links a:hover {
   color: #ffffff !important;
-}
+  }
 
 [data-theme='light'] .nav-links a:hover {
-  color: #000000 !important;
+  color: #181818 !important;
 }
 
 /* ============================================================
@@ -605,12 +605,12 @@ button.nav-brand {
   font-size: 0.79rem;
 
   text-transform: uppercase;
-}
+} 
 
 [data-theme="light"] .pill--ghosts:hover {
-  background: #000000;
-  color: #ffffff;
-  border-color: #000000;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
 }
 
 [data-theme="dark"] .pill--ghosts:hover {
@@ -2326,11 +2326,6 @@ margin-bottom: 20px;
     ;
 
   }
-
-  .nav-links a {
-    font-size: 0.7rem !important;
-  }
-
   /* 2. Push everything down so the photo is visible */
   .page {
     padding-top: 100px !important;
@@ -2391,7 +2386,7 @@ margin-bottom: 20px;
   }
 
   .nav-links a {
-    font-size: 0.65rem !important;
+    font-size: 0.6rem !important;
     padding: 2px 1.4px;
   }
 
@@ -2427,7 +2422,7 @@ margin-bottom: 20px;
 
 .nav-links a {
   font-size: 0.65rem !important;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
 }
 
 /* 6. Page breathing room */
@@ -3705,7 +3700,7 @@ margin-bottom: 20px;
 .page[data-theme="light"] .nav-glass .nav-links a,
 .page[data-theme="light"] .nav-glass .nav-brand {
   text-shadow: none !important;
-  color: #202020 !important;
+  color: #333333 !important;
 }
 
 .page[data-theme="dark"] .nav-glass .nav-links a,
@@ -3716,7 +3711,12 @@ margin-bottom: 20px;
 
 .nav-glass .nav-brand,
 .nav-glass .nav-theme-toggle {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(0, 0, 0, 0.333);
+}
+
+.page[data-theme="light"] .nav-glass .nav-brand,
+.page[data-theme="light"] .nav-glass .nav-theme-toggle {
+  background-color: #ffffff98
 }
 
 @media (max-width: 768px) {
@@ -3796,3 +3796,4 @@ margin-bottom: 20px;
     z-index: -1;
   } */
 }
+
