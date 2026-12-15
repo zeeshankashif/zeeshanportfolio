@@ -3700,7 +3700,7 @@ margin-bottom: 20px;
 .page[data-theme="light"] .nav-glass .nav-links a,
 .page[data-theme="light"] .nav-glass .nav-brand {
   text-shadow: none !important;
-  color: #333333 !important;
+  color: #181818 !important;
 }
 
 .page[data-theme="dark"] .nav-glass .nav-links a,
@@ -3711,12 +3711,12 @@ margin-bottom: 20px;
 
 .nav-glass .nav-brand,
 .nav-glass .nav-theme-toggle {
-  background-color: rgba(0, 0, 0, 0.333);
+  background-color: rgba(0, 0, 0, 0.178) !important;
 }
 
 .page[data-theme="light"] .nav-glass .nav-brand,
 .page[data-theme="light"] .nav-glass .nav-theme-toggle {
-  background-color: #ffffff98
+  background-color: #ffffff64 !important;
 }
 
 @media (max-width: 768px) {
@@ -3797,3 +3797,268 @@ margin-bottom: 20px;
   } */
 }
 
+
+
+
+/* ---------------------------TAB VIEW------------------------ */
+/* =========================================================
+   TABLET PORTRAIT ONLY (769px to 968px, portrait)
+   Phone layout for hero, skills, work and animated sites.
+   2-column cards for projects, redesign and grading.
+   Phone and desktop rules are not changed.
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 968px) and (orientation: portrait) {
+
+  /* 1. HOVER HINT: desktop only */
+  .pill--solidd {
+    display: none !important;
+  }
+
+  /* 2. HERO: same as phone */
+  .hero {
+    margin-top: 15px;
+    margin-bottom: 50px;
+    padding: 0 24px 2rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 3rem;
+  }
+
+  .hero-visual {
+    width: 380px !important;
+    height: 380px !important;
+    max-width: 85vw !important;
+    max-height: 85vw !important;
+    margin: 0 auto;
+  }
+
+  .hero-avatar-frame,
+  .photo-wrap {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 3.6rem);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .hero-sub {
+    margin: 0 auto 1.5rem;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    gap: 10px;
+    width: 100%;
+    max-width: 460px;
+    justify-content: center;
+  }
+
+  .hero-ctas .pill {
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    justify-content: center;
+  }
+
+  /* 3. SKILLS: same as phone */
+  .chart-card {
+    border-radius: 30px;
+    padding: 2.25rem;
+  }
+
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .bar-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 8px;
+  }
+
+  .bar-value {
+    align-self: flex-start;
+    text-align: left;
+    font-size: 0.8rem;
+  }
+
+  .mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* 4. WORK: same as phone */
+  #work .card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #work .work-card {
+    height: auto;
+    min-height: 150px;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* 5. PROJECTS: 2 cards per row */
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .project-block {
+     aspect-ratio: auto;
+    min-height: 260px;
+  }
+
+  .project-block__body {
+    min-height: 0;
+    height: 100%;
+    padding: 1.25rem 1.1rem 1.2rem;
+    text-align: left;
+  }
+
+  .project-block__tag {
+    font-size: 0.65rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-block__title {
+    font-size: 1.25rem;
+    line-height: 1.15;
+    margin: 0 0 0.3rem;
+  }
+
+  .project-block__text {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin: 0 0 0.6rem;
+  }
+
+  .project-block__cta {
+    font-size: 0.65rem;
+  }
+
+  /* 6. ANIMATED SITES: same as phone (2 columns) */
+  .motion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .motion-grid .motion-block {
+    aspect-ratio: auto;
+    min-height: 290px;
+  }
+
+  .motion-block__body {
+    padding: 1rem 0.9rem;
+  }
+
+  .motion-block__tag {
+    font-size: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .motion-block__title {
+    font-size: 1.1rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .motion-block__text {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+  }
+
+  .motion-block__cta {
+    font-size: 0.55rem;
+  }
+
+  /* 7. WEBSITE REDESIGN: 2 cards per row */
+  .mak-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .mak-grid .motion-block {
+    aspect-ratio: auto;
+    min-height: 260px;
+  }
+
+  /* 8. GRADING: 2 cards per row */
+  #grading .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #grading .video-element {
+    width: 30%;
+    margin-bottom: 20px;
+  }
+
+  /* No hover on tablets, so keep the labels visible */
+  #grading .photo-overlay {
+    opacity: 1;
+  }
+
+  #grading .button-container {
+    opacity: 1;
+  }
+.section--footer .site-footer {
+  margin-bottom: -50px;
+  padding-bottom: 0rem;
+}
+
+  /* 9. ABOUT: same as desktop. Nothing added here. */
+}
+
+
+
+
+
+
+/* Install banner: floats over the bottom of the screen, never changes page height */
+@media (max-width: 768px) {
+  .mobile-only-install {
+    position: relative;
+    justify-content: center;
+    /* left: 12px;
+    right: 12px;
+    bottom: 12px; */
+    margin-top: 2.3rem;
+    margin-bottom: -1.2rem;
+    z-index: 60;
+    width: auto;
+  }
+
+  .mobile-only-install.install-banner--closing {
+    margin: 0;
+  }
+}

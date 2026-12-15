@@ -702,7 +702,9 @@ function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstal
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
         <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
 
-        {installPrompt && (
+       
+      </footer>
+       {installPrompt && (
           <div className={`install-banner mobile-only-install ${isInstallClosing ? 'install-banner--closing' : ''}`}>
             <span>Get the App</span>
             <div className="banner-btns">
@@ -711,7 +713,6 @@ function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstal
             </div>
           </div>
         )}
-      </footer>
     </section>
   );
 }
