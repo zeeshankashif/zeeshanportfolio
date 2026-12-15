@@ -320,7 +320,7 @@ function Navbar({ theme, onToggleTheme }) {
         </ul>
         <button
           type="button"
-          className="nav-theme-toggle pill ldmode"
+          className="nav-theme-toggle pill pill--ghosts"
           onClick={onToggleTheme}
           aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
         >
@@ -702,9 +702,9 @@ function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstal
         <span>©{new Date().getFullYear()} <span className="brand-font">ZEXAN </span></span>
         <span> - Verified<span className="verified-badge" role="img" aria-label="Verified" /></span>
 
-       
+        
       </footer>
-       {installPrompt && (
+      {installPrompt && (
           <div className={`install-banner mobile-only-install ${isInstallClosing ? 'install-banner--closing' : ''}`}>
             <span>Get the App</span>
             <div className="banner-btns">
