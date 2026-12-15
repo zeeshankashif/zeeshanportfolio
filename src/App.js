@@ -320,7 +320,7 @@ function Navbar({ theme, onToggleTheme }) {
         </ul>
         <button
           type="button"
-          className="nav-theme-toggle pill pill--ghosts"
+          className="nav-theme-toggle pill ldmode"
           onClick={onToggleTheme}
           aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
         >

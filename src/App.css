@@ -608,15 +608,41 @@ button.nav-brand {
 } 
 
 [data-theme="light"] .pill--ghosts:hover {
+  background: #000000;
+  color: #ffffff!important;
+  border-color: #000000 !important;
+}
+
+[data-theme="dark"] .pill--ghosts:hover {
+  background: #eeeeee !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+/* New isolated class for the nav theme toggle — same shape/size/design as
+   .pill--ghosts above, kept separate so none of the legacy overrides below
+   (the duplicate .pill--ghosts:hover rules inside @media max-width:768px)
+   can touch it. */
+.ldmode {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.79rem;
+
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .ldmode:hover {
   background: #000000 !important;
   color: #ffffff !important;
   border-color: #000000 !important;
 }
 
-[data-theme="dark"] .pill--ghosts:hover {
-  background: #eeeeee;
-  color: #000000;
-  border-color: #000000;
+[data-theme="dark"] .ldmode:hover {
+  background: #eeeeee !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
 }
 
 [data-theme="dark"] .pill--npm {
@@ -3006,28 +3032,21 @@ margin-bottom: 20px;
   }
 
   [data-theme="light"] .pill--ghosts:active {
-    background-color: #181818 !important;
-    color: #ffffff !important;
     transform: translateY(0px) scale(0.97);
-
   }
 
   .pill--ghosts {
     font-size: 0.75rem;
   }
 
-  [data-theme="light"] .pill--ghosts:hover {
-    background-color: transparent !important;
-    color: #181818 !important;
-    border: 1px solid var(--line);
-
+  [data-theme="light"] .ldmode:active {
+    transform: translateY(0px) scale(0.97);
   }
 
-  [data-theme="dark"] .pill--ghosts:hover {
-    background-color: transparent !important;
-    color: #eeeeee !important;
-    border: 1px solid var(--line);
+  .ldmode {
+    font-size: 0.75rem;
   }
+
 
   .pill--solid:active {
     transform: translateY(0px) scale(0.97);
@@ -3051,8 +3070,19 @@ margin-bottom: 20px;
   [data-theme='dark'] .pill--ghost:hover {
     background-color: transparent !important;
     color: #ffffff !important;
+     border-color: transparent !important;
   }
 
+  [data-theme='light'] .pill--ghosts:hover {
+    background-color: transparent !important;
+    color: #181818 !important;
+    border-color: var(--line) !important;
+  }
+
+  [data-theme='dark'] .pill--ghosts:hover {
+    background-color: transparent !important;
+    color: #ffffff !important;
+  }
   .about-text {
     max-width: 40rem;
     color: var(--muted);
@@ -4074,8 +4104,3 @@ margin-bottom: 20px;
     margin: 0;
   }
 }
-
-
-
-
-
