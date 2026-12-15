@@ -75,6 +75,27 @@ const COLOR_GRADING = [
   { id: 12,title: 'V4', before: 'hom.avif', after: 'homs.avif' },
 ];
 
+// Running logo marquee (above the Color Grading section).
+// Drop monochrome PNG/SVG files into the public/logos folder using these
+// exact names, or change `file` below to point anywhere else in /public.
+// Logos render as single-color masks, so any transparent-background mark
+// works — color is controlled entirely by CSS (see .logo-marquee__mark).
+const MARQUEE_LOGOS = [
+  { name: 'Porsche', file: 'porsche.png' },
+  { name: 'ZEXAN', file: 'zxn.png' },
+  { name: 'BMW M', file: 'm.png' },
+  { name: 'NFS MW', file: 'nfs.png' },
+  { name: 'Aprilia', file: 'aprilia.png' },
+  { name: 'Kunos Simulazioni', file: 'kunos.png' },
+  { name: 'Assetto Corsa Competizione', file: 'assetto.png' },
+  { name: 'F1', file: 'f1.png' },
+  { name: 'Red Bull', file: 'redbull.png' },
+  { name: 'IMSA', file: 'imsa.png' },
+  { name: 'Nürburgring', file: 'nurburgring.png' },
+  { name: 'AMG', file: 'amg.png' },
+
+];
+
 
 // Lenis settings for desktop only (phones use native scrolling)
 const DESKTOP_LENIS_OPTIONS = { lerp: 0.14, duration: 1.2, syncTouch: false };
@@ -589,6 +610,157 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
   );
 }
 
+// Single logo. Rendered as a CSS mask (not a plain <img>) so its color can
+// follow the theme (white/#181818) and flip to var(--accent) on hover.
+// A hidden <img> just probes whether the file in /public actually exists —
+// if it 404s, we fall back to a plain text wordmark instead of a blank box.
+function LogoMark({ name, file }) {
+  const [status, setStatus] = useState('loading');
+  const src = `${process.env.PUBLIC_URL}/${file}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => { if (!cancelled) setStatus('ok'); };
+    img.onerror = () => {
+      if (!cancelled) {
+        setStatus('error');
+        console.warn(`Logo image not found: ${src}`);
+      }
+    };
+    img.src = src;
+    return () => { cancelled = true; };
+  }, [src]);
+
+  if (status === 'error') {
+    return <span className="logo-marquee__fallback">{name}</span>;
+  }
+
+  return (
+    <span
+      className="logo-marquee__mark"
+      style={{ '--logo-src': `url(${src})` }}
+      role="img"
+      aria-label={name}
+    />
+  );
+}
+
+// Continuous right-to-left logo strip. The track is the logo list rendered
+// twice back to back and animated exactly -50% via CSS (see App.css); since
+// both halves are identical, the loop point is invisible and the motion
+// never stutters or resets.
+function LogoMarquee() {
+  const loopLogos = [...MARQUEE_LOGOS, ...MARQUEE_LOGOS];
+  const rootRef = useRef(null);
+  const trackRef = useRef(null);
+  const drag = useRef(null);
+  const inertiaFrame = useRef(0);
+
+  // Pause the scroll animation while the strip is off screen (saves CPU/GPU)
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('is-offscreen', !entry.isIntersecting),
+      { rootMargin: '100px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => () => cancelAnimationFrame(inertiaFrame.current), []);
+
+  // The track's own CSS animation. Dragging scrubs its timeline, so the
+  // normal loop, speed and offscreen pausing are all unchanged.
+  const getAnim = () => (trackRef.current && trackRef.current.getAnimations
+    ? trackRef.current.getAnimations()[0] || null
+    : null);
+
+  // Move the strip by `px` (positive = left) by changing the animation time.
+  const shiftBy = (anim, px) => {
+    const half = trackRef.current.offsetWidth / 2;
+    const duration = anim.effect.getTiming().duration;
+    let t = (anim.currentTime || 0) + (px * duration) / half;
+    t = ((t % duration) + duration) % duration; // the loop is periodic
+    anim.currentTime = t;
+  };
+
+  const onPointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const anim = getAnim();
+    if (!anim) return; // reduced motion: there is no timeline to scrub
+    cancelAnimationFrame(inertiaFrame.current);
+    anim.pause();
+    drag.current = { id: e.pointerId, lastX: e.clientX, lastT: performance.now(), velocity: 0 };
+    rootRef.current.classList.add('is-dragging');
+    try { rootRef.current.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  };
+
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const anim = getAnim();
+    if (!anim) return;
+    const dx = e.clientX - d.lastX;
+    const now = performance.now();
+    const dt = Math.max(now - d.lastT, 1);
+    d.velocity = d.velocity * 0.6 + (dx / dt) * 0.4; // px per ms, right = positive
+    d.lastX = e.clientX;
+    d.lastT = now;
+    shiftBy(anim, -dx);
+  };
+
+  const endDrag = (e) => {
+    const d = drag.current;
+    if (!d || (e && e.pointerId !== d.id)) return;
+    drag.current = null;
+    rootRef.current.classList.remove('is-dragging');
+    try { rootRef.current.releasePointerCapture(d.id); } catch (err) { /* ignore */ }
+
+    const anim = getAnim();
+    if (!anim) return;
+
+    // Resume the normal loop, unless the strip is off screen
+    const resume = () => {
+      if (!rootRef.current.classList.contains('is-offscreen')) anim.play();
+    };
+
+    // Flick momentum: keep moving and slow down, then resume the loop
+    let v = -d.velocity; // px per ms, left = positive
+    const coast = () => {
+      if (Math.abs(v) < 0.005) return resume();
+      shiftBy(anim, v * 16);
+      v *= 0.94;
+      inertiaFrame.current = requestAnimationFrame(coast);
+    };
+    if (Math.abs(v) < 0.005) resume();
+    else inertiaFrame.current = requestAnimationFrame(coast);
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      className="logo-marquee"
+      aria-label="Brands and racing partners"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+    >
+      <div className="logo-marquee__fade logo-marquee__fade--left" aria-hidden="true" />
+      <div className="logo-marquee__fade logo-marquee__fade--right" aria-hidden="true" />
+      <div ref={trackRef} className="logo-marquee__track">
+        {loopLogos.map((logo, i) => (
+          <div className="logo-marquee__item" key={`${logo.name}-${i}`}>
+            <LogoMark name={logo.name} file={logo.file} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function GradingSection() {
   const [sectionRef, sectionActive] = useRepeatableIntersect(0.05, '0px 0px -4% 0px', true);
   const [gridRef, gridActive] = useRepeatableIntersect(0.1, '0px 0px -1% 0px', true);
@@ -609,7 +781,7 @@ function GradingSection() {
         </div>
         <p className="section-lead">Tap or click on the photos to toggle between RAW and GRADED shots independently.</p>
         <p className="section-note">Note : The Color-Graded previews may take a moment to load on &quot;GRADED MODE&quot;.</p>
-        <p className="section-note">Tip : View in Dark Mode for a better comparison of the Graded Images.</p>
+        <p className="section-note">Tip : View in Dark Mode for better comparison of Graded Images.</p>
         <p className="section-note">Software : Adobe Lightroom <span className="lr-logo">Lr</span></p>
 
         <div
@@ -1175,6 +1347,7 @@ function App() {
             <MotionSection />
 
             <MAKSection />
+            <LogoMarquee />
             <GradingSection />
             <div className="section-divider" aria-hidden="true" />
             <AboutSection
