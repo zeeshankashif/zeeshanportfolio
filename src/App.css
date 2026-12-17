@@ -29,8 +29,12 @@
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-pill: 999px;
   --radius-card: 20px;
-
+  --text:#181818;
+  color: #ffffff;
   --nav-height: 70px;
+  --outline:#181818;
+--ntext:#f1f1f1;
+
 
   /* Skeleton colours: clearly darker than --bg so the placeholder is visible */
   --skeleton-base: #dcdcdc;
@@ -38,6 +42,9 @@
 }
 
 .page[data-theme='dark'] {
+    --outline:#ffffff;
+--ntext:#181818;
+  --text:#ffffff;
   --bg: #0a0a0a;
   --fg: #f1f1f1;
   --muted: #a6adb8;
@@ -1435,10 +1442,10 @@ button.nav-brand {
 
 
 /* ============================================================
-   LOGO MARQUEE — Running brand/partner strip above Color Grading
+   LOGO MARQUEE — Running brand/partner strip between Color Grading and Thank You
    ============================================================ */
 .logo-marquee {
-  position: relative;
+    position: relative;
   width: 100%;
   overflow: hidden;
   padding: 26px 0;
@@ -3034,7 +3041,6 @@ margin-bottom: 20px;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -3108,6 +3114,8 @@ margin-bottom: 20px;
 
 
   .install-banner {
+  margin-top: 34px ;
+  margin-bottom: -20px;
     font-size: 0.9rem;
   }
 
@@ -4012,5 +4020,543 @@ margin-bottom: 20px;
 .logo-marquee:hover .logo-marquee__fallback {
   color: var(--accent);
   opacity: 1;
-  transform: scale(1.1);
+  transform: scale(1.01);
+   animation: logo-marquee-scroll 53s linear infinite;
+}
+/* ============================================================
+   THANK YOU / GRASS REVEAL
+   Lives after the Grading section. Shows a name-entry form that
+   swaps (not cross-fades — fully exits, then the next block
+   enters) for a grass stage: grass rises first, the visitor's
+   name rises up out from behind it next, then the greeting
+   fades in last. A blurred dark ellipse behind the name's base
+   plus a drop-shadow on the grass image itself sell the depth
+   of the grass "sitting" in front of the name.
+   Full-bleed dark band (no card): the grass image spans the whole
+   viewport width. Kept dark regardless of the light/dark toggle
+   since the grass + white-text look needs that contrast;
+   --ty-accent mirrors the site's dark-mode accent cyan.
+============================================================ */
+/* Full-bleed section: no card, no border/radius, no side padding.
+   Height is whatever the content needs: no min-heights, no negative-margin hacks. */
+.ty-section {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 2rem; /* form state */
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Once the grass is showing, it sits directly on the bottom edge of the section
+   (the image already fades to transparent), so the only gap above the divider
+   is the divider's own fixed margin. */
+.ty-section--revealed {
+  padding-bottom: 0;
+}
+
+.ty-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.ty-card {
+  --ty-accent: var(--accent);
+  --ty-gap: clamp(1.25rem, 3.2vw, 3.75rem); /* greeting -> top of the name */
+  /* Height of the revealed scene for the largest name (15vw): greeting line + gap +
+     name (0.7 x 15vw) + grass (16.4vw) - overlap (0.42 x 15vw). The form box is
+     given this same minimum height, so nothing jumps when the name is revealed. */
+  --ty-scene-h: calc(1.8rem + var(--ty-gap) + 19vw); /* 20.6vw minus the 1.6vw fully-transparent tail that is clipped */
+  position: relative;
+  width: 100%;
+}
+
+.ty-swap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Same distance from the grass to the divider on every screen size */
+.ty-section + .section-divider {
+  margin-top: 1.5rem;
+}
+
+/* --- Name entry form --- */
+.ty-form {
+  width: 100%;
+  max-width: 560px;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  text-align: center;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ty-form .eyebrow {
+  color: var(--ty-accent);
+  justify-content: center;
+  display: flex;
+}
+
+.ty-form .section-title {
+  justify-content: center;
+  width: 100%;
+   --title-cats:none;
+}
+
+.ty-form-sub {
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+  font-size: 0.95rem;
+  font-family: 'montserrat';
+}
+
+.ty-form--leaving {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.97);
+  pointer-events: none;
+}
+
+.ty-name-form {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ty-input {
+  flex: 1 1 240px;
+  max-width: 300px;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: 'Montserrat';
+  font-weight:999;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ty-input::placeholder {
+  color: var(--line);
+}
+
+.ty-input:focus {
+  border-color: var(--outline);
+  /* background: rgba(255, 255, 255, 0.08); */
+  /* box-shadow: 0 0 0 4px rgba(0, 220, 246, 0.14); */
+}
+
+.ty-card .pill--solid {
+  background: var(--text);
+  color: var(--ntext);
+}
+
+.ty-card .pill--solid:hover:not(:disabled) {
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.18);
+
+  
+}
+
+/* .ty-card .pill--ghost {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+} */
+
+/* .ty-card .pill--ghost:hover {
+  background-color: var(--ty-accent);
+  color: #ffffff;
+  border-color: transparent;
+} */
+
+.ty-actions {
+  margin-top: 1.75rem;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.ty-reveal--in .ty-actions {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 1.35s;
+}
+
+.ty-name-form .pill--solid:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --- Grass reveal ---
+   Layout is built from one number: --ty-fs (the name's font size, set from JS).
+     - the greeting sits a fixed gap above the name's cap-height (line-height .7 makes
+       the text box hug the capitals, so the gap never changes with name length)
+     - the grass overlaps the name by a fixed *fraction of the font size*, so short and
+       long names are sunk into the grass by the same proportion
+   No transparent padding in the image: it is cropped to the grass itself. */
+.ty-reveal {
+  --ty-sink: 0.42;                            /* overlap with grass, in name-font-sizes */
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+.ty-greeting {
+  margin: 0 0 var(--ty-gap);
+  padding: 0 1rem;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.47em;
+  text-indent: 0.47em; /* balances the trailing letter-spacing so the line is truly centred */
+  font-weight: 300;
+  font-size: clamp(0.85rem, 1.9vw, 1.1rem);
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.ty-reveal--in .ty-greeting {
+  opacity: 1;
+  transition-delay: 0.95s;
+}
+
+.ty-grass-stage {
+  position: relative;
+  width: 100%;
+  display: flow-root;
+}
+
+.ty-name {
+  position: relative;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 96%;
+  margin: -0.14em auto 0; /* small extra lift above the previous -0.06em */
+  padding: 0.06em 0.04em 0; /* room for round letters (S, O) that overshoot the cap height; the negative margin cancels it so the gap is unchanged */
+  font-size: var(--ty-fs);
+
+  line-height: 0.8; /* ~ Montserrat cap height: box top = top of the capitals */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* No fade-mask here on purpose: a gradient on the letters themselves reads as
+     the text having its own baked-in shadow. The grass PNG's own soft alpha edge
+     (plus the drop-shadow on .ty-grass-img below) does the blending instead, so
+     any shadow looks like it's cast BY the grass, not painted ON the letters. */
+  opacity: 0;
+  transform: translate3d(0, 45%, 0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ty-reveal--in .ty-name {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.4s;
+}
+
+.ty-grass-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--ty-fs) * var(--ty-sink) * -1);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  /* Safety net on top of the faded PNG: the last rows always end fully transparent,
+     so there is never a hard cut against the background (works in light and dark). */
+  /* -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1.000) 0%, rgba(0,0,0,1.000) 6%, rgba(0,0,0,1.000) 12%, rgba(0,0,0,1.000) 18%, rgba(0,0,0,0.983) 24%, rgba(0,0,0,0.933) 30%, rgba(0,0,0,0.854) 36%, rgba(0,0,0,0.750) 42%, rgba(0,0,0,0.629) 48%, rgba(0,0,0,0.500) 54%, rgba(0,0,0,0.371) 60%, rgba(0,0,0,0.250) 66%, rgba(0,0,0,0.146) 72%, rgba(0,0,0,0.067) 78%, rgba(0,0,0,0.017) 84%, rgba(0,0,0,0.000) 90%, rgba(0,0,0,0.000) 96%); */
+  /* mask-image: linear-gradient(to bottom, rgba(0,0,0,1.000) 0%, rgba(0,0,0,1.000) 6%, rgba(0,0,0,1.000) 12%, rgba(0,0,0,1.000) 18%, rgba(0,0,0,0.983) 24%, rgba(0,0,0,0.933) 30%, rgba(0,0,0,0.854) 36%, rgba(0,0,0,0.750) 42%, rgba(0,0,0,0.629) 48%, rgba(0,0,0,0.500) 54%, rgba(0,0,0,0.371) 60%, rgba(0,0,0,0.250) 66%, rgba(0,0,0,0.146) 72%, rgba(0,0,0,0.067) 78%, rgba(0,0,0,0.017) 84%, rgba(0,0,0,0.000) 90%, rgba(0,0,0,0.000) 96%); */
+  /* This is the actual "shadow" of the scene: it follows the grass/rocks' own
+     alpha silhouette and a negative Y-offset throws it UP onto the name sitting
+     behind it, so the blades read as casting shade on the letters instead of the
+     letters looking like they have their own baked-in shadow. */
+  filter: drop-shadow(0 10px 19px rgba(0, 0, 0, 0.6)) drop-shadow(0 -4px 6px rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(1.02);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ty-reveal--in .ty-grass-img {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 600px) {
+  .ty-greeting {
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+}
+
+@media (max-width: 768px) {
+  .ty-name-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ty-input,
+  .ty-name-form .pill--solid {
+    max-width: 100%;
+  }
+}
+
+/* --- Name form (NameThanksSection): form swaps for the thank-you block --- */
+.name-thanks__slot {
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.name-thanks__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  animation: name-thanks-in 0.5s ease both;
+}
+
+.name-thanks__label {
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.name-thanks__input {
+  width: 100%;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.name-thanks__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.ty-input::placeholder{
+  color: var(--text);
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+.name-thanks__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.15);
+}
+
+.name-thanks__button {
+  padding: 0.7rem 2rem;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.name-thanks__button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.name-thanks__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.name-thanks__message {
+  text-align: center;
+  animation: name-thanks-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.name-thanks__name {
+  margin: 0.5rem 0 0;
+  font-family: 'Michroma', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 3.6rem);
+  color: var(--accent);
+  word-break: break-word;
+}
+
+
+@keyframes name-thanks-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-thanks__form,
+  .name-thanks__message {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-form,
+  .ty-greeting,
+  .ty-name,
+  .ty-grass-img,
+  .ty-actions {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+
+/* ============================================================
+   SPACING: Grading -> Logo marquee -> Thank you -> divider -> About
+   ONE token controls every gap in this stretch, so they are always
+   identical to each other and identical on every desktop width:
+     button -> marquee, marquee -> name form, form -> divider,
+     divider -> About.
+   Each neighbouring section's own padding/margin is zeroed on the shared
+   edge, so nothing stacks on top of the token.
+============================================================ */
+:root {
+  --block-gap: 3rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --block-gap: 2rem;
+  }
+}
+
+/* Grade button -> name form (marquee is back above Grading, untouched) */
+#grading {
+  padding-bottom: var(--block-gap);
+}
+
+/* Name form sits directly under Grading's bottom padding (the token) */
+/* (old note: Marquee -> name form (line-height 1 so the title's own line box adds no hidden space) */
+.ty-section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.ty-form .section-title {
+  line-height: 1;
+}
+
+/* Form -> divider */
+.ty-section + .section-divider {
+  margin: var(--block-gap) auto;
+}
+
+/* Grass -> divider: the grass image fades out over its last rows, so a smaller
+   margin gives the same *visible* gap as the form state. */
+/* (grass -> divider uses the same token as form -> divider: the transparent tail of the image is clipped below) */
+
+/* Divider -> About: remove the section's own top padding / pull-up */
+.section-divider + #about {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Hint under the name form */
+.ty-hint {
+  margin: 1.1rem auto 0;
+  max-width: 30rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-top: 2rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+@media (max-width:768px) {
+  .ty-hint  {
+    display: none;
+  }
+  
+}
+
+/* ============================================================
+   FORM STATE = REVEALED STATE (same box, no layout jump)
+============================================================ */
+.ty-swap {
+  /* never shorter than the form itself, so small screens (where the grass scene is tiny) still match */
+  min-height: max(var(--ty-scene-h), 19rem);
+}
+
+/* Form is centred in the box; the grass scene sits at the bottom of it */
+.ty-swap .ty-reveal {
+  align-self: flex-end;
+  margin-bottom: -1.6vw; /* clipped by the section: those image rows are fully transparent */
+}
+
+/* More air between "Grade them all" and the thank-you block */
+#grading {
+  padding-bottom: calc(var(--block-gap) * 3.5);
+}
+
+/* ============================================================
+   NAME FORM ON PHONES
+   The form switches to a column on small screens, which turned the input's
+   flex-basis (240px) into a 240px HEIGHT. Reset it so the input is a normal row.
+============================================================ */
+@media (max-width: 768px) {
+  .ty-name-form {
+    gap: 0.6rem;
+  }
+
+  .ty-input {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ty-name-form .pill--solid {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .ty-form .section-title {
+    font-size: clamp(1.3rem, 5.4vw, 2.3rem);
+    white-space: nowrap;
+  }
+
+  .ty-form-sub {
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+  }
+  #grading{
+  padding-bottom: calc(var(--block-gap) * 2.5);
+}
+
 }

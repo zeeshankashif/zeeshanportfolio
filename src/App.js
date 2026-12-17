@@ -17,6 +17,10 @@ const SKELETON_DELAY_MS = 150;   // hero ready before this -> skeleton never app
 const SKELETON_MIN_MS = 900;     // once shown, stays at least this long so it never flashes
 const HERO_MAX_WAIT_MS = 10000;  // safety net: reveal the page even if something hangs
 
+// Google Apps Script web app that writes names to the Google Sheet
+const NAME_SHEET_URL =
+  'https://script.google.com/macros/s/AKfycbxVKAGqceW-FxCVyeWfagK_kxKutZPlZZK8TIZZtouLd6hnmKH_USGLF9RXmqHjtmB9/exec';
+
 const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'experience', label: 'Skills' },
@@ -810,6 +814,115 @@ function GradingSection() {
   );
 }
 
+// Name form -> grass reveal. The name is sent to the Google Sheet on submit,
+// then the form swaps out and the grass stage takes its place with the name on it.
+function ThankYouSection() {
+  const [sectionRef, sectionActive] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
+  const [stage, setStage] = useState('form'); // 'form' -> 'closing' -> 'reveal'
+  const [revealedIn, setRevealedIn] = useState(false);
+  const [nameInput, setNameInput] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const closingTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (closingTimeoutRef.current) clearTimeout(closingTimeoutRef.current);
+    };
+  }, []);
+
+  // Once the grass stage mounts, flip to the "in" state on the next frame
+  // so the opacity/transform transitions actually animate instead of
+  // snapping straight to their end values.
+  useEffect(() => {
+    if (stage !== 'reveal') return undefined;
+    setRevealedIn(false);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setRevealedIn(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [stage]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = nameInput.trim();
+    if (!trimmed || stage !== 'form') return;
+
+    // Send in the background; the thank-you message shows straight away
+    fetch(NAME_SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ name: trimmed }),
+    }).catch(() => {});
+
+    setDisplayName(trimmed);
+    setStage('closing');
+    closingTimeoutRef.current = setTimeout(() => {
+      setStage('reveal');
+    }, 420);
+  };
+
+  // Name size in vw so it scales with the full-width grass. Up to 7 letters = 15vw; longer names
+  // shrink to fit. Everything else (gap to the greeting, how deep the letters sit in the grass)
+  // is derived from this one value in CSS, so every name length keeps the same proportions.
+  const nameFontSize = `clamp(2rem, ${Math.min(15, 110 / Math.max(displayName.length, 1)).toFixed(2)}vw, 18rem)`;
+
+  return (
+    <section id="thank-you" className={`ty-section ${stage === 'reveal' ? 'ty-section--revealed' : ''}`} ref={sectionRef}>
+      <div className={`ty-inner reveal ${sectionActive ? 'reveal--in' : ''}`}>
+        <div className="ty-card">
+          <div className="ty-swap">
+            {stage !== 'reveal' && (
+              <div className={`ty-form ${stage === 'closing' ? 'ty-form--leaving' : ''}`}>
+              
+                <h2 className="section-title"><span>ENTER YOUR GOOD NAME</span></h2>
+                <p className="ty-form-sub">TO REVEAL YOUR THANK-YOU MESSAGE</p>
+                <form className="ty-name-form" onSubmit={handleSubmit}>
+                  <input
+                    type="text"
+                    className="ty-input"
+                    placeholder="Your name"
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    maxLength={24}
+                    aria-label="Your name"
+                  />
+                  <button type="submit" className="pill pill--solid" disabled={!nameInput.trim()}>
+                    Reveal
+                  </button>
+                </form>
+                <p className="ty-hint">Tip : Allign you screen bottom with the line below.</p>
+              </div>
+            )}
+
+            {stage === 'reveal' && (
+              <div className={`ty-reveal ${revealedIn ? 'ty-reveal--in' : ''}`}>
+                <p className="ty-greeting">THANK YOU FOR VISITING</p>
+                <div className="ty-grass-stage" style={{ '--ty-fs': nameFontSize }}>
+                  <h2 className="ty-name">{displayName}</h2>
+                  <img
+                    src={`${process.env.PUBLIC_URL}/grassrocks.png`}
+                    alt=""
+                    className="ty-grass-img"
+                    aria-hidden="true"
+                    draggable="false"
+                  />
+                </div>
+                <div className="ty-actions">
+                  
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AboutSection({ onOpenCv, installPrompt, onInstallClick, onDismissInstall, isInstallClosing }) {
   const [ref, active] = useRepeatableIntersect(0.2, '0px 0px -8% 0px', true);
 
@@ -1349,6 +1462,7 @@ function App() {
             <MAKSection />
             <LogoMarquee />
             <GradingSection />
+            <ThankYouSection />
             <div className="section-divider" aria-hidden="true" />
             <AboutSection
               onOpenCv={() => setIsCvOpen(true)}
