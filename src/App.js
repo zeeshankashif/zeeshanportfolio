@@ -889,22 +889,21 @@ function ThankYouSection() {
   // Once the grass stage mounts, flip to the "in" state on the next frame
   // so the opacity/transform transitions actually animate instead of
   // snapping straight to their end values.
-  useEffect(() => {
-    if (stage !== 'reveal') return undefined;
-    setRevealedIn(false);
-    let cancelled = false;
-    const img = new Image();
-    img.src = `${process.env.PUBLIC_URL}/grass.png`;
-    const start = () => {
-      if (cancelled) return;
-      requestAnimationFrame(() => requestAnimationFrame(() => setRevealedIn(true)));
-    };
-    // Wait until the grass is loaded + decoded so it animates in properly
-    (img.decode ? img.decode() : Promise.resolve())
-      .catch(() => console.warn('grass.png failed to load'))
-      .then(start);
-    return () => { cancelled = true; };
-  }, [stage]);
+ useEffect(() => {
+  if (stage !== 'reveal') return undefined;
+  setRevealedIn(false);
+  let cancelled = false;
+  const img = new Image();
+  img.src = `${process.env.PUBLIC_URL}/grass.png`;
+  const start = () => {
+    if (cancelled) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => setRevealedIn(true)));
+  };
+  (img.decode ? img.decode() : Promise.resolve())
+    .catch(() => console.warn('grass.png failed to load'))
+    .then(start);
+  return () => { cancelled = true; };
+}, [stage]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1340,15 +1339,15 @@ function App() {
     const cvAsset = `${publicPath}/cv.avif`;
 
     const restOfPhotoAssets = [
-      `${publicPath}/grass.png`, // Thank You grass reveal: first in the queue so it's cached before anyone reaches it
-      ...PROJECTS.map(p => p.image),
-      ...MOTION.map(p => p.image),
-      ...MAK.map(p => p.image),
-      ...COLOR_GRADING.flatMap(item => [
-        `${publicPath}/${item.before}`,
-        `${publicPath}/${item.after}`
-      ])
-    ];
+  `${publicPath}/grass.png`,   // moved to the top
+  ...PROJECTS.map(p => p.image),
+  ...MOTION.map(p => p.image),
+  ...MAK.map(p => p.image),
+  ...COLOR_GRADING.flatMap(item => [
+    `${publicPath}/${item.before}`,
+    `${publicPath}/${item.after}`
+  ]),
+];
 
     const preloadSingleImage = (url) => {
       return new Promise((resolve) => {
