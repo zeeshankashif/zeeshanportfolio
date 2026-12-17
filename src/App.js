@@ -490,7 +490,7 @@ function getThumbUrl(image) {
   return url;
 }
 
-function ProjectsSection() {
+function ProjectsSection({ restUnlocked }) {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
     <section id="projects" className="section" ref={ref}>
@@ -512,9 +512,11 @@ function ProjectsSection() {
                 className="project-block__media"
                 style={{
                   // real image on top; ThumbHash blur shows underneath until it loads
-                  backgroundImage: getThumbUrl(p.image)
-                    ? `url(${p.image}), url(${getThumbUrl(p.image)})`
-                    : `url(${p.image})`
+                  backgroundImage: restUnlocked
+                    ? (getThumbUrl(p.image)
+                      ? `url(${p.image}), url(${getThumbUrl(p.image)})`
+                      : `url(${p.image})`)
+                    : (getThumbUrl(p.image) ? `url(${getThumbUrl(p.image)})` : 'none')
                 }}
                 aria-hidden="true"
               />
@@ -533,7 +535,7 @@ function ProjectsSection() {
   );
 }
 
-function MotionSection() {
+function MotionSection({ restUnlocked }) {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
     <section id="motion" className="section" ref={ref}>
@@ -554,7 +556,7 @@ function MotionSection() {
               <div
                 className="motion-block__media"
                 style={{
-                  backgroundImage: `url(${p.image})`,
+                  backgroundImage: restUnlocked ? `url(${p.image})` : 'none',
                   backgroundPosition: p.backgroundPosition || 'center'
                 }}
                 aria-hidden="true"
@@ -573,7 +575,7 @@ function MotionSection() {
     </section>
   );
 }
-function MAKSection() {
+function MAKSection({ restUnlocked }) {
   const [ref, active] = useRepeatableIntersect(0.12, '0px 0px -4% 0px', true);
   return (
     <section id="mak" className="section" ref={ref}>
@@ -594,7 +596,7 @@ function MAKSection() {
               <div
                 className="motion-block__media"
                 style={{
-                  backgroundImage: `url(${p.image})`,
+                  backgroundImage: restUnlocked ? `url(${p.image})` : 'none',
                   backgroundPosition: p.backgroundPosition || 'center',
                   backgroundSize: p.backgroundSize || 'cover',
                   backgroundRepeat: p.backgroundRepeat || 'no-repeat'
@@ -645,6 +647,8 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
         <img
           src={imageSrc}
           alt={item.title}
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: 'auto', objectFit: 'cover', display: 'block' }}
         />
         <div className="button-container">
@@ -814,7 +818,7 @@ function LogoMarquee() {
   );
 }
 
-function GradingSection() {
+function GradingSection({ restUnlocked }) {
   const [sectionRef, sectionActive] = useRepeatableIntersect(0.05, '0px 0px -4% 0px', true);
   const [gridRef, gridActive] = useRepeatableIntersect(0.1, '0px 0px -1% 0px', true);
 
@@ -827,10 +831,12 @@ function GradingSection() {
         <p className="eyebrow">here i&apos;ve showcased my side skill</p>
         <div className="flex items-center gap-3">
           <h2 className="section-title"><span>Color Grading</span></h2>
-          <video autoPlay loop muted playsInline className="video-element">
-            <source src="video.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          {restUnlocked && (
+            <video autoPlay loop muted playsInline className="video-element">
+              <source src="video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          )}
         </div>
         <p className="section-lead">Tap or click on the photos to toggle between RAW and GRADED shots independently.</p>
         <p className="section-note">Note : The Color-Graded previews may take a moment to load on &quot;GRADED MODE&quot;.</p>
@@ -1200,6 +1206,8 @@ function App() {
   const [isPhoneLayout] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 768);
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
   const [heroAssetsLoaded, setHeroAssetsLoaded] = useState(false); // both hero photos preloaded
+  // Becomes true only after hero photos AND the CV are loaded; below-the-fold images wait for it.
+  const [restUnlocked, setRestUnlocked] = useState(false);
   const [fontsLoaded, setFontsLoaded] = useState(false);
   const [forceReady, setForceReady] = useState(false);
   const [showSkeleton, setShowSkeleton] = useState(false);
@@ -1365,7 +1373,7 @@ function App() {
 
         await new Promise(resolve => {
           if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(() => resolve());
+            window.requestIdleCallback(() => resolve(), { timeout: 150 });
           } else {
             setTimeout(resolve, 30);
           }
@@ -1380,7 +1388,10 @@ function App() {
       .then(async () => {
         // Phase 2: the instant the hero is ready to reveal, grab the CV quickly, before anything else.
         await preloadSingleImage(cvAsset);
-        // Phase 3: everything else — projects, motion, MAK, and grading — streams in after that.
+        if (cancelled) return;
+        // Phase 3: only now may the below-the-fold images/video start. Everything else
+        // — grass first, then projects, motion, MAK, and grading — streams in after that.
+        setRestUnlocked(true);
         await executeQueueBatches(restOfPhotoAssets, 6);
       });
 
@@ -1516,6 +1527,7 @@ function App() {
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
                         src={`${process.env.PUBLIC_URL}/zeezee.avif`}
                         alt="Zeeshan Kashif Genuine"
+                        fetchPriority="high"
                         onLoad={(e) => {
                           // Wait for the decode too, so the photo doesn't pop in after the reveal
                           const el = e.currentTarget;
@@ -1526,7 +1538,7 @@ function App() {
                       />
                     </div>
                     <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none', maskImage: dreamyMask, WebkitMaskImage: dreamyMask, opacity: isHeroHovered ? 1 : 0, filter: isHeroHovered ? "blur(0px) contrast(100%)" : "blur(40px)", transition: 'opacity 0.7s ease, filter 0.7s cubic-bezier(0.16, 1, 0.3, 1)' }}>
-                      <img style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} src={`${process.env.PUBLIC_URL}/zexan.avif`} alt="ZEXAN Brand Reveal Overlay" />
+                      <img style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} src={`${process.env.PUBLIC_URL}/zexan.avif`} fetchPriority="high" alt="ZEXAN Brand Reveal Overlay" />
                     </div>
                     <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', zIndex: 3, border: '1px solid rgba(255,255,255,0.12)', pointerEvents: 'none', opacity: isHeroHovered ? 1 : 0.4, transition: 'opacity 0.5s ease' }} />
                   </div>
@@ -1550,12 +1562,12 @@ function App() {
 
             <ExperienceSection />
             <WorkSection />
-            <ProjectsSection />
-            <MotionSection />
+            <ProjectsSection restUnlocked={restUnlocked} />
+            <MotionSection restUnlocked={restUnlocked} />
 
-            <MAKSection />
+            <MAKSection restUnlocked={restUnlocked} />
             <LogoMarquee />
-            <GradingSection />
+            <GradingSection restUnlocked={restUnlocked} />
             <ThankYouSection />
             <div className="section-divider" aria-hidden="true" />
             <AboutSection
