@@ -972,7 +972,7 @@ function ThankYouSection() {
                 <div className="ty-grass-stage" style={{ '--ty-fs': nameFontSize }}>
                   <h2 className="ty-name">{displayName}</h2>
                   <img
-                    src={`${process.env.PUBLIC_URL}/grassrocks.png`}
+                    src={`${process.env.PUBLIC_URL}/grass.png`}
                     alt=""
                     className="ty-grass-img"
                     aria-hidden="true"
@@ -1343,7 +1343,7 @@ function App() {
         `${publicPath}/${item.before}`,
         `${publicPath}/${item.after}`
       ]),
-      `${publicPath}/grassrocks.png` // Thank You section grass reveal — loaded quietly in the background so it's already cached by the time someone reaches and reveals it
+      `${publicPath}/grass.png` // Thank You section grass reveal — loaded quietly in the background so it's already cached by the time someone reaches and reveals it
     ];
 
     const preloadSingleImage = (url) => {

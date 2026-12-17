@@ -4286,7 +4286,8 @@ margin-bottom: 20px;
      alpha silhouette and a negative Y-offset throws it UP onto the name sitting
      behind it, so the blades read as casting shade on the letters instead of the
      letters looking like they have their own baked-in shadow. */
-  filter: drop-shadow(0 10px 19px rgba(0, 0, 0, 0.6)) drop-shadow(0 -4px 6px rgba(0, 0, 0, 0.4));
+     /* -webkit-filter: drop-shadow(0 10px 19px rgba(0, 0, 0, 0.6)) drop-shadow(0 -4px 6px rgba(0, 0, 0, 0.4));; */
+  filter: drop-shadow(0 20px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 -2px 24px rgba(0, 0, 0, 0.4));
   opacity: 0;
   transform: translate3d(0, 24px, 0) scale(1.02);
   transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
