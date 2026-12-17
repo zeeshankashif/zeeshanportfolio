@@ -4087,7 +4087,7 @@ margin-bottom: 20px;
 /* --- Name entry form --- */
 .ty-form {
   width: 100%;
-  max-width: 560px;
+  max-width: 100%;
   padding: 0 1.25rem;
   box-sizing: border-box;
   text-align: center;
@@ -4289,6 +4289,9 @@ margin-bottom: 20px;
   opacity: 0;
   transform: translate3d(0, 24px, 0) scale(1.02);
   transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="light"] .ty-grass-img {
+    filter:none;
 }
 
 .ty-reveal--in .ty-grass-img {
@@ -4531,8 +4534,12 @@ margin-bottom: 20px;
    flex-basis (240px) into a 240px HEIGHT. Reset it so the input is a normal row.
 ============================================================ */
 @media (max-width: 768px) {
+  
   .ty-name-form {
     gap: 0.6rem;
+  }
+  .ty-greeting {
+      font-size: 0.7rem;
   }
 
   .ty-input {
@@ -4556,7 +4563,10 @@ margin-bottom: 20px;
     font-size: 0.85rem;
   }
   #grading{
-  padding-bottom: calc(var(--block-gap) * 2.5);
+  padding-bottom: calc(var(--block-gap) * 0.7);
 }
+.ty-grass-img{
+  padding-bottom: calc(var(--block-gap) * -1);
 
+}
 }
