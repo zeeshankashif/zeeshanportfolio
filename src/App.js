@@ -892,14 +892,18 @@ function ThankYouSection() {
   useEffect(() => {
     if (stage !== 'reveal') return undefined;
     setRevealedIn(false);
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => setRevealedIn(true));
-    });
-    return () => {
-      cancelAnimationFrame(raf1);
-      if (raf2) cancelAnimationFrame(raf2);
+    let cancelled = false;
+    const img = new Image();
+    img.src = `${process.env.PUBLIC_URL}/grass.png`;
+    const start = () => {
+      if (cancelled) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => setRevealedIn(true)));
     };
+    // Wait until the grass is loaded + decoded so it animates in properly
+    (img.decode ? img.decode() : Promise.resolve())
+      .catch(() => console.warn('grass.png failed to load'))
+      .then(start);
+    return () => { cancelled = true; };
   }, [stage]);
 
   const handleSubmit = (e) => {
@@ -1336,14 +1340,14 @@ function App() {
     const cvAsset = `${publicPath}/cv.avif`;
 
     const restOfPhotoAssets = [
+      `${publicPath}/grass.png`, // Thank You grass reveal: first in the queue so it's cached before anyone reaches it
       ...PROJECTS.map(p => p.image),
       ...MOTION.map(p => p.image),
       ...MAK.map(p => p.image),
       ...COLOR_GRADING.flatMap(item => [
         `${publicPath}/${item.before}`,
         `${publicPath}/${item.after}`
-      ]),
-      `${publicPath}/grass.png` // Thank You section grass reveal — loaded quietly in the background so it's already cached by the time someone reaches and reveals it
+      ])
     ];
 
     const preloadSingleImage = (url) => {
