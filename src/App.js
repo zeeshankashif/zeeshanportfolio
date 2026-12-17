@@ -21,6 +21,34 @@ const HERO_MAX_WAIT_MS = 10000;  // safety net: reveal the page even if somethin
 const NAME_SHEET_URL =
   'https://script.google.com/macros/s/AKfycbxVKAGqceW-FxCVyeWfagK_kxKutZPlZZK8TIZZtouLd6hnmKH_USGLF9RXmqHjtmB9/exec';
 
+// Silent, best-effort IP geolocation (no permission prompt, unlike
+// navigator.geolocation). Resolves to '' on any failure or if it's slow,
+// so it never holds up or breaks the name submission.
+const LOCATION_LOOKUP_URL = 'https://ipapi.co/json/';
+const LOCATION_LOOKUP_TIMEOUT_MS = 1500;
+
+function fetchApproxLocation() {
+  return new Promise((resolve) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+      resolve('');
+    }, LOCATION_LOOKUP_TIMEOUT_MS);
+
+    fetch(LOCATION_LOOKUP_URL, { signal: controller.signal })
+      .then((res) => res.json())
+      .then((data) => {
+        clearTimeout(timer);
+        const parts = [data.city, data.region, data.country_name].filter(Boolean);
+        resolve(parts.join(', '));
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve('');
+      });
+  });
+}
+
 const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'experience', label: 'Skills' },
@@ -851,12 +879,16 @@ function ThankYouSection() {
     const trimmed = nameInput.trim();
     if (!trimmed || stage !== 'form') return;
 
-    // Send in the background; the thank-you message shows straight away
-    fetch(NAME_SHEET_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: new URLSearchParams({ name: trimmed }),
-    }).catch(() => {});
+    // Send in the background; the thank-you message shows straight away.
+    // Location is best-effort (silent IP lookup, short timeout) and never
+    // blocks or delays the reveal if it's slow or fails.
+    fetchApproxLocation().then((location) => {
+      fetch(NAME_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new URLSearchParams({ name: trimmed, location }),
+      }).catch(() => {});
+    });
 
     setDisplayName(trimmed);
     setStage('closing');
