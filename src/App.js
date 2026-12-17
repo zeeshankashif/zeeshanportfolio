@@ -929,7 +929,7 @@ function ThankYouSection() {
                     Reveal
                   </button>
                 </form>
-                <p className="ty-hint">Tip : Allign you screen bottom with the line below.</p>
+                <p className="ty-hint">Tip : Align you screen bottom with the line below.</p>
               </div>
             )}
 
