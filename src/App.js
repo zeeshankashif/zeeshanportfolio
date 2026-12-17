@@ -889,6 +889,9 @@ function ThankYouSection() {
                     onChange={(e) => setNameInput(e.target.value)}
                     maxLength={24}
                     aria-label="Your name"
+                    spellCheck="false"
+                    autoCorrect="off"
+                    autoCapitalize="off"
                   />
                   <button type="submit" className="pill pill--solid" disabled={!nameInput.trim()}>
                     Reveal
@@ -900,7 +903,7 @@ function ThankYouSection() {
 
             {stage === 'reveal' && (
               <div className={`ty-reveal ${revealedIn ? 'ty-reveal--in' : ''}`}>
-                <p className="ty-greeting">THANK YOU FOR VISITING</p>
+                <p className="ty-greeting">I APPRECIATE YOUR VISIT</p>
                 <div className="ty-grass-stage" style={{ '--ty-fs': nameFontSize }}>
                   <h2 className="ty-name">{displayName}</h2>
                   <img
@@ -1274,7 +1277,8 @@ function App() {
       ...COLOR_GRADING.flatMap(item => [
         `${publicPath}/${item.before}`,
         `${publicPath}/${item.after}`
-      ])
+      ]),
+      `${publicPath}/grassrocks.png` // Thank You section grass reveal — loaded quietly in the background so it's already cached by the time someone reaches and reveals it
     ];
 
     const preloadSingleImage = (url) => {
