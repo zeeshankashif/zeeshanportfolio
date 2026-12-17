@@ -22,31 +22,40 @@ const NAME_SHEET_URL =
   'https://script.google.com/macros/s/AKfycbxVKAGqceW-FxCVyeWfagK_kxKutZPlZZK8TIZZtouLd6hnmKH_USGLF9RXmqHjtmB9/exec';
 
 // Silent, best-effort IP geolocation (no permission prompt, unlike
-// navigator.geolocation). Resolves to '' on any failure or if it's slow,
-// so it never holds up or breaks the name submission.
-const LOCATION_LOOKUP_URL = 'https://ipapi.co/json/';
-const LOCATION_LOOKUP_TIMEOUT_MS = 1500;
+// navigator.geolocation). Tries several free providers in order and resolves
+// to '' only if all of them fail, so it never breaks the name submission.
+const LOCATION_TIMEOUT_MS = 4000;
+const LOCATION_PROVIDERS = [
+  {
+    url: 'https://get.geojs.io/v1/ip/geo.json',
+    parse: (d) => [d.city, d.region, d.country].filter(Boolean).join(', '),
+  },
+  {
+    url: 'https://ipwho.is/',
+    parse: (d) => [d.city, d.region, d.country].filter(Boolean).join(', '),
+  },
+  {
+    url: 'https://ipapi.co/json/',
+    parse: (d) => [d.city, d.region, d.country_name].filter(Boolean).join(', '),
+  },
+];
 
-function fetchApproxLocation() {
-  return new Promise((resolve) => {
+async function fetchApproxLocation() {
+  for (const provider of LOCATION_PROVIDERS) {
     const controller = new AbortController();
-    const timer = setTimeout(() => {
-      controller.abort();
-      resolve('');
-    }, LOCATION_LOOKUP_TIMEOUT_MS);
-
-    fetch(LOCATION_LOOKUP_URL, { signal: controller.signal })
-      .then((res) => res.json())
-      .then((data) => {
-        clearTimeout(timer);
-        const parts = [data.city, data.region, data.country_name].filter(Boolean);
-        resolve(parts.join(', '));
-      })
-      .catch(() => {
-        clearTimeout(timer);
-        resolve('');
-      });
-  });
+    const timer = setTimeout(() => controller.abort(), LOCATION_TIMEOUT_MS);
+    try {
+      const res = await fetch(provider.url, { signal: controller.signal });
+      const data = await res.json();
+      const loc = provider.parse(data);
+      if (loc) return loc;
+    } catch (err) {
+      // try the next provider
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return '';
 }
 
 const NAV = [
@@ -851,6 +860,13 @@ function ThankYouSection() {
   const [nameInput, setNameInput] = useState('');
   const [displayName, setDisplayName] = useState('');
   const closingTimeoutRef = useRef(null);
+  const locationPromiseRef = useRef(null);
+
+  // Look the visitor's approximate location up as soon as the page loads,
+  // so it is already resolved by the time they press "Reveal".
+  useEffect(() => {
+    locationPromiseRef.current = fetchApproxLocation();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -880,15 +896,19 @@ function ThankYouSection() {
     if (!trimmed || stage !== 'form') return;
 
     // Send in the background; the thank-you message shows straight away.
-    // Location is best-effort (silent IP lookup, short timeout) and never
-    // blocks or delays the reveal if it's slow or fails.
-    fetchApproxLocation().then((location) => {
-      fetch(NAME_SHEET_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({ name: trimmed, location }),
-      }).catch(() => {});
-    });
+    // The location lookup started on page load, so this usually resolves
+    // instantly. If it failed, an empty location is sent and the name is
+    // still saved.
+    const locationPromise = locationPromiseRef.current || fetchApproxLocation();
+    locationPromise
+      .catch(() => '')
+      .then((location) => {
+        fetch(NAME_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams({ name: trimmed, location: location || '' }),
+        }).catch(() => {});
+      });
 
     setDisplayName(trimmed);
     setStage('closing');
