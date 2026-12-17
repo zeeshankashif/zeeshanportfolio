@@ -3644,7 +3644,7 @@ margin-bottom: 20px;
   color: #ffffff;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 768px) {
   .cv-overlay {
     padding: 1rem;
   }
@@ -3662,7 +3662,7 @@ margin-bottom: 20px;
   }
 
   .cv-overlay__image {
-    max-width: 94vw;
+    max-width: 88vw;
     max-height: 80vh;
   }
 }
