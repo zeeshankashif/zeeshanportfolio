@@ -58,6 +58,18 @@ async function fetchApproxLocation() {
   return '';
 }
 
+// One lookup per page load, shared by the visit logger and the name form.
+let locationPromise = null;
+function getApproxLocation() {
+  if (!locationPromise) locationPromise = fetchApproxLocation();
+  return locationPromise;
+}
+
+// Remembers a visitor's name in their own browser (only if they typed it in
+// the form before), so later visits can be logged with it automatically.
+const VISITOR_NAME_KEY = 'zx_visitor_name';
+const VISIT_LOGGED_KEY = 'zx_visit_logged';
+
 const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'experience', label: 'Skills' },
@@ -865,7 +877,7 @@ function ThankYouSection() {
   // Look the visitor's approximate location up as soon as the page loads,
   // so it is already resolved by the time they press "Reveal".
   useEffect(() => {
-    locationPromiseRef.current = fetchApproxLocation();
+    locationPromiseRef.current = getApproxLocation();
   }, []);
 
   useEffect(() => {
@@ -899,7 +911,7 @@ function ThankYouSection() {
     // The location lookup started on page load, so this usually resolves
     // instantly. If it failed, an empty location is sent and the name is
     // still saved.
-    const locationPromise = locationPromiseRef.current || fetchApproxLocation();
+    const locationPromise = locationPromiseRef.current || getApproxLocation();
     locationPromise
       .catch(() => '')
       .then((location) => {
@@ -911,6 +923,7 @@ function ThankYouSection() {
       });
 
     setDisplayName(trimmed);
+    try { localStorage.setItem(VISITOR_NAME_KEY, trimmed); } catch (err) { /* storage blocked */ }
     setStage('closing');
     closingTimeoutRef.current = setTimeout(() => {
       setStage('reveal');
@@ -949,7 +962,7 @@ function ThankYouSection() {
                     Reveal
                   </button>
                 </form>
-                <p className="ty-hint">Tip : Align your screen bottom with the line below.</p>
+                <p className="ty-hint">Tip : Align you screen bottom with the line below.</p>
               </div>
             )}
 
@@ -1380,6 +1393,28 @@ function App() {
       window.removeEventListener('resize', checkMobile);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
     };
+  }, []);
+
+  // Log every visit (time + approximate location + name if known) to the
+  // "Visits" tab. Runs once per browser session, so refreshes don't spam it.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(VISIT_LOGGED_KEY) === '1') return;
+      sessionStorage.setItem(VISIT_LOGGED_KEY, '1');
+    } catch (err) { /* storage blocked: just log */ }
+
+    let savedName = '';
+    try { savedName = localStorage.getItem(VISITOR_NAME_KEY) || ''; } catch (err) { /* ignore */ }
+
+    getApproxLocation()
+      .catch(() => '')
+      .then((location) => {
+        fetch(NAME_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams({ type: 'visit', name: savedName, location: location || '' }),
+        }).catch(() => {});
+      });
   }, []);
 
   useEffect(() => {
