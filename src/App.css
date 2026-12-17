@@ -4537,10 +4537,11 @@ margin-bottom: 20px;
 @media (max-width: 768px) {
   
   .ty-name-form {
-    gap: 0.6rem;
+    gap: 0.9rem;
   }
   .ty-greeting {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
+      
   }
 
   .ty-input {
@@ -4552,6 +4553,7 @@ margin-bottom: 20px;
   .ty-name-form .pill--solid {
     flex: 0 0 auto;
     width: 100%;
+   margin-bottom: -4rem; 
   }
 
   .ty-form .section-title {
