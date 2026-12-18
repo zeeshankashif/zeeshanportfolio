@@ -620,14 +620,24 @@ function MAKSection({ restUnlocked }) {
 
 function ColorGradeCard({ item, index, active, forceShowAfter }) {
   const [showAfter, setShowAfter] = useState(false);
+  // The GRADED <img> is only mounted the first time it's wanted, and only
+  // becomes visible once it has fully loaded AND decoded.
+  const [afterRequested, setAfterRequested] = useState(false);
+  const [afterReady, setAfterReady] = useState(false);
 
   useEffect(() => {
     setShowAfter(forceShowAfter);
   }, [forceShowAfter]);
 
-  const imageSrc = showAfter
-    ? `${process.env.PUBLIC_URL}/${item.after}`
-    : `${process.env.PUBLIC_URL}/${item.before}`;
+  useEffect(() => {
+    if (showAfter) setAfterRequested(true);
+  }, [showAfter]);
+
+  const beforeSrc = `${process.env.PUBLIC_URL}/${item.before}`;
+  const afterSrc = `${process.env.PUBLIC_URL}/${item.after}`;
+
+  // Instant swap: no opacity transition, only the hover-zoom transform transition.
+  const layerTransition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
 
   return (
     <article
@@ -644,13 +654,42 @@ function ColorGradeCard({ item, index, active, forceShowAfter }) {
           WebkitMaskImage: '-webkit-radial-gradient(white, black)'
         }}
       >
+        {/* RAW: always mounted, never swapped, so it is ALWAYS on screen underneath. */}
         <img
-          src={imageSrc}
+          src={beforeSrc}
           alt={item.title}
           loading="lazy"
           decoding="async"
           style={{ width: '100%', height: 'auto', objectFit: 'cover', display: 'block' }}
         />
+
+        {/* GRADED: stacked on top. Stays invisible until loaded + decoded, so the
+            RAW photo keeps showing and there is never a blank frame. */}
+        {afterRequested && (
+          <img
+            src={afterSrc}
+            alt={`${item.title} (graded)`}
+            decoding="async"
+            onLoad={(e) => {
+              const el = e.currentTarget;
+              const done = () => setAfterReady(true);
+              if (el.decode) el.decode().then(done, done);
+              else done();
+            }}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+              opacity: showAfter && afterReady ? 1 : 0,
+              transition: layerTransition,
+              pointerEvents: 'none'
+            }}
+          />
+        )}
+
         <div className="button-container">
           <button className="button-before" style={{ fontSize: '0.8rem', padding: '6px 20px' }}>
             {showAfter ? 'GRADED' : 'RAW'}
