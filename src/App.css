@@ -3887,6 +3887,19 @@ margin-bottom: 20px;
   color: #ffffff !important;
 }
 
+/* Light theme: brand, nav links and theme toggle turn white while they sit over a dark photo/video */
+.page[data-theme="light"] .nav-glass .nav-brand,
+.page[data-theme="light"] .nav-glass .nav-links a,
+.page[data-theme="light"] .nav-glass .nav-theme-toggle {
+  transition: color 0.2s ease;
+}
+
+.page[data-theme="light"] .nav-glass .nav-brand[data-over="dark"],
+.page[data-theme="light"] .nav-glass .nav-links a[data-over="dark"],
+.page[data-theme="light"] .nav-glass .nav-theme-toggle[data-over="dark"] {
+  color: #ffffff !important;
+}
+
 .nav-glass .nav-brand,
 .nav-glass .nav-theme-toggle {
   background-color: rgba(0, 0, 0, 0.139);

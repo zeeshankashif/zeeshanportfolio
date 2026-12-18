@@ -317,6 +317,202 @@ function Navbar({ theme, onToggleTheme }) {
   const [realGlass] = useState(supportsRealGlass);
   const [glass, setGlass] = useState(null);
 
+  // Light theme only: the brand, the nav links and the theme toggle are dark text.
+  // For each one separately: when whatever sits behind it is a dark photo/video,
+  // flip it to white; on light areas keep the original color. The result is written
+  // straight to a data-over attribute (no React re-render on every scroll).
+  useEffect(() => {
+    const NAV_ITEMS = '.nav-brand, .nav-links a, .nav-theme-toggle';
+    const clearAll = () => {
+      if (!navRef.current) return;
+      navRef.current.querySelectorAll(NAV_ITEMS).forEach((n) => n.removeAttribute('data-over'));
+    };
+    if (theme !== 'light') { clearAll(); return undefined; }
+    const GRID = 24;
+    const cache = new Map(); // src -> { data, w, h } | null
+    const lumOf = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+    const gridFor = (el, key) => {
+      if (cache.has(key)) return cache.get(key);
+      let out = null;
+      try {
+        const nw = el.naturalWidth || el.videoWidth;
+        const nh = el.naturalHeight || el.videoHeight;
+        if (nw && nh && (el.tagName !== 'IMG' || el.complete)) {
+          const c = document.createElement('canvas');
+          c.width = GRID; c.height = GRID;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(el, 0, 0, GRID, GRID);
+          out = ctx.getImageData(0, 0, GRID, GRID).data;
+        }
+      } catch (err) { out = null; }
+      // videos change every frame, never cache them; images only once decoded
+      if (el.tagName === 'IMG' && out) cache.set(key, out);
+      return out;
+    };
+
+    const parseRgb = (str) => {
+      const m = str && str.match(/rgba?\(([^)]+)\)/);
+      if (!m) return null;
+      const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat);
+      return { r, g, b, a };
+    };
+
+    // ---- CSS background-image support (project / motion / MAK cards use these) ----
+    const bgImgs = new Map(); // url -> 'loading' | { grid, w, h }
+    const splitTop = (str) => {
+      const out = [];
+      let depth = 0;
+      let cur = '';
+      for (const ch of str) {
+        if (ch === '(') depth += 1;
+        if (ch === ')') depth -= 1;
+        if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    };
+    const urlGrid = (url) => {
+      const hit = bgImgs.get(url);
+      if (hit) return hit === 'loading' ? null : hit;
+      bgImgs.set(url, 'loading');
+      const im = new Image();
+      im.onload = () => {
+        let grid = null;
+        try {
+          const c = document.createElement('canvas');
+          c.width = GRID; c.height = GRID;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(im, 0, 0, GRID, GRID);
+          grid = ctx.getImageData(0, 0, GRID, GRID).data;
+        } catch (err) { grid = null; }
+        bgImgs.set(url, { grid, w: im.naturalWidth, h: im.naturalHeight });
+        schedule(); // re-measure now that this picture is known
+      };
+      im.onerror = () => bgImgs.set(url, { grid: null, w: 0, h: 0 });
+      im.src = url;
+      return null;
+    };
+    // Brightness of an element's CSS background-image under (x, y), or null if none applies.
+    const bgImageLum = (el, cs, x, y) => {
+      const imgsStr = cs.backgroundImage;
+      if (!imgsStr || imgsStr === 'none' || imgsStr.indexOf('url(') === -1) return null;
+      const layers = splitTop(imgsStr);
+      const sizes = splitTop(cs.backgroundSize || 'auto');
+      const poss = splitTop(cs.backgroundPosition || '50% 50%');
+      const reps = splitTop(cs.backgroundRepeat || 'repeat');
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) return null;
+      for (let i = 0; i < layers.length; i += 1) {
+        const m = layers[i].match(/^url\((['"]?)(.*)\1\)$/);
+        if (!m) continue; // gradients etc.
+        const info = urlGrid(m[2]);
+        if (!info || !info.grid || !info.w || !info.h) continue;
+
+        const size = sizes[i % sizes.length];
+        let w; let h;
+        if (size === 'cover' || size === 'contain') {
+          const a = box.width / info.w;
+          const b = box.height / info.h;
+          const sc = size === 'cover' ? Math.max(a, b) : Math.min(a, b);
+          w = info.w * sc; h = info.h * sc;
+        } else {
+          const parts = size.split(/\s+/);
+          const toPx = (v, total) => (!v || v === 'auto' ? null : v.endsWith('%') ? (parseFloat(v) / 100) * total : parseFloat(v));
+          w = toPx(parts[0], box.width);
+          h = toPx(parts[1], box.height);
+          if (w === null && h === null) { w = info.w; h = info.h; }
+          else if (w === null) w = (h * info.w) / info.h;
+          else if (h === null) h = (w * info.h) / info.w;
+        }
+
+        const pp = poss[i % poss.length].split(/\s+/);
+        const off = (v, free) => (v.endsWith('%') ? (parseFloat(v) / 100) * free : parseFloat(v));
+        const ox = off(pp[0], box.width - w);
+        const oy = off(pp[1] || pp[0], box.height - h);
+
+        let u = (x - box.left - ox) / w;
+        let v = (y - box.top - oy) / h;
+        if (reps[i % reps.length] === 'no-repeat') {
+          if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+        } else {
+          u -= Math.floor(u); v -= Math.floor(v);
+        }
+        const gx = Math.min(GRID - 1, Math.max(0, Math.floor(u * GRID)));
+        const gy = Math.min(GRID - 1, Math.max(0, Math.floor(v * GRID)));
+        const k = (gy * GRID + gx) * 4;
+        if (info.grid[k + 3] < 20) continue;
+        return lumOf(info.grid[k], info.grid[k + 1], info.grid[k + 2]);
+      }
+      return null;
+    };
+
+    const measureOne = (item) => {
+      const rect = item.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const stack = document.elementsFromPoint(x, y);
+      let lum = null;
+
+      for (const el of stack) {
+        if (el.closest('header.nav-shell')) continue;
+        const tag = el.tagName;
+
+        if (tag === 'IMG' || tag === 'VIDEO') {
+          const box = el.getBoundingClientRect();
+          const grid = gridFor(el, tag === 'IMG' ? el.currentSrc || el.src : null);
+          if (!grid || !box.width || !box.height) continue;
+          const nw = el.naturalWidth || el.videoWidth;
+          const nh = el.naturalHeight || el.videoHeight;
+          let u = (x - box.left) / box.width;
+          let v = (y - box.top) / box.height;
+          const fit = getComputedStyle(el).objectFit;
+          if (fit === 'cover' && nw && nh) {
+            const sc = Math.max(box.width / nw, box.height / nh);
+            u = 0.5 + ((x - box.left - box.width / 2) / (nw * sc));
+            v = 0.5 + ((y - box.top - box.height / 2) / (nh * sc));
+          }
+          const gx = Math.min(GRID - 1, Math.max(0, Math.floor(u * GRID)));
+          const gy = Math.min(GRID - 1, Math.max(0, Math.floor(v * GRID)));
+          const k = (gy * GRID + gx) * 4;
+          if (grid[k + 3] < 20) continue; // transparent pixel -> look further down the stack
+          lum = lumOf(grid[k], grid[k + 1], grid[k + 2]);
+          break;
+        }
+
+        const cs = getComputedStyle(el);
+        const bgLum = bgImageLum(el, cs, x, y);
+        if (bgLum !== null) { lum = bgLum; break; }
+        const bg = parseRgb(cs.backgroundColor);
+        if (bg && bg.a > 0.6) { lum = lumOf(bg.r, bg.g, bg.b); break; }
+      }
+
+      if (lum === null) lum = 1; // nothing opaque found: page background is light
+      const next = lum < 0.6 ? 'dark' : 'light';
+      if (item.getAttribute('data-over') !== next) item.setAttribute('data-over', next);
+    };
+
+    const measure = () => {
+      if (!navRef.current) return;
+      navRef.current.querySelectorAll(NAV_ITEMS).forEach(measureOne);
+    };
+
+    let raf = 0;
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; measure(); }); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const poll = setInterval(measure, 400); // catches videos, late-loading images, entrance animations
+    measure();
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      clearInterval(poll);
+      if (raf) cancelAnimationFrame(raf);
+      clearAll();
+    };
+  }, [theme]);
+
   // Rebuild the displacement map whenever the nav changes size
   // (resize, mobile 2-row layout, fonts loading, etc.)
   useLayoutEffect(() => {
