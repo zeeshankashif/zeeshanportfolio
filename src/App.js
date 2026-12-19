@@ -452,7 +452,12 @@ function Navbar({ theme, onToggleTheme }) {
       if (!rect.width || !rect.height) return;
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
-      const stack = document.elementsFromPoint(x, y);
+      // .ty-grass-img has pointer-events:none, so elementsFromPoint skips it. Add it by hand.
+      const grassHits = Array.from(document.querySelectorAll('.ty-grass-img')).filter((g) => {
+        const b = g.getBoundingClientRect();
+        return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+      });
+      const stack = [...grassHits, ...document.elementsFromPoint(x, y)];
       let lum = null;
 
       for (const el of stack) {
