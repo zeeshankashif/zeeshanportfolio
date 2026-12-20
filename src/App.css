@@ -359,6 +359,8 @@ button.nav-brand {
 }
 
 .eyebrows {
+  /* font-family: 'montserrat'; */
+
   margin: 0 0 0.75rem;
   margin-bottom: 25px;
   margin-left: 1px;
@@ -1187,23 +1189,27 @@ button.nav-brand {
 }
 
 .project-block__title {
+  font-family: 'montserrat';
+  text-transform: uppercase;
   margin: 0 0 0.35rem;
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #ffffff;
 }
 
 .project-block__text {
-  margin: 0 0 0.85rem;
-  font-size: 0.95rem;
+  font-family: 'montserrat';
+  margin: 0 0 0.50rem;
+  font-size: 0.90rem;
   line-height: 1.55;
-  font-weight: 600;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.82);
-  max-width: 32rem;
+  max-width: 100%;
 }
 
 .project-block__cta {
+
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1215,7 +1221,7 @@ button.nav-brand {
 
 .project-block:hover {
   transform: translateY(-6px);
-  box-shadow: 0 26px 60px rgba(24, 24, 24, 0.18);
+  /* box-shadow: 0 26px 60px rgba(24, 24, 24, 0.18); */
 }
 
 .project-block:hover .project-block__media {
@@ -1389,6 +1395,7 @@ button.nav-brand {
 }
 
 .motion-block__title {
+  font-family: 'montserrat';
   margin: 0 0 0.35rem;
   font-size: 1.25rem;
   /* Balanced sizing so long experiment names don't wrap clumsily */
@@ -1398,15 +1405,17 @@ button.nav-brand {
 }
 
 .motion-block__text {
-  margin: 0 0 0.85rem;
-  font-size: 0.88rem;
+  font-family: 'montserrat';
+  margin: 0 0 0.65rem;
+  font-size: 0.80rem;
   /* Cleaned up typography hierarchy for high density grids */
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.75);
 }
 
 .motion-block__cta {
+
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1420,7 +1429,7 @@ button.nav-brand {
 /* Hover effects */
 .motion-block:hover {
   transform: translateY(-6px);
-  box-shadow: 0 26px 60px rgba(24, 24, 24, 0.18);
+  /* box-shadow: 0 26px 60px rgba(24, 24, 24, 0.18); */
 }
 
 .motion-block:hover .motion-block__media {
@@ -3345,7 +3354,7 @@ margin-bottom: 20px;
   }
 
   .project-block__title {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     /* Prevents long titles from wrapping onto too many lines */
     margin: 0 0 0.25rem;
   }
@@ -3354,11 +3363,12 @@ margin-bottom: 20px;
   .project-block__text {
     font-size: 0.7rem;
     line-height: 1;
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.45rem;
   }
 
   .project-block__cta {
     font-size: 0.5rem;
+    
   }
 
 
@@ -4026,11 +4036,13 @@ margin-bottom: 20px;
 .logo-marquee:hover .logo-marquee__mark {
   background-color: #ffffff;
   transform: scale(1.1);
+  
 }
 [data-theme="light"] .logo-marquee:hover .logo-marquee__mark {
   background-color: #181818;
 }
 .logo-marquee:hover .logo-marquee__fallback {
+
   color: var(--accent);
   opacity: 1;
   transform: scale(1.01);
