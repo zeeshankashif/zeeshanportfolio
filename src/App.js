@@ -80,12 +80,12 @@ const NAV = [
 ];
 
 const EXPERIENCE = [
-  { label: 'Web Development ( newbie )', value: 35, years: '10+ months' },
+  { label: 'Web Development', value: 35, years: '10+ months' },
   { label: 'WordPress', value: 80, years: 'Intermediate level' },
-  { label: 'AI Utilization', value: 85, years: 'Advanced level' },
-  { label: 'UI/UX Design', value: 82, years: 'Intermediate level' },
-  { label: 'Github & Vercel', value: 85, years: 'Advanced level' },
-  { label: 'Adobe Lightroom', value: 90, years: 'Expert level' },
+  { label: 'UI/UX Design', value: 85, years: 'Intermediate level' },
+  { label: 'Github', value: 88, years: 'Advanced level' },
+  { label: 'Shopify', value: 90, years: 'Advanced level' },
+  { label: 'Adobe Lightroom', value: 92, years: 'Expert level' },
 ];
 
 const WORK_ITEMS = [
