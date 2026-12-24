@@ -208,7 +208,7 @@ function HeroSkeleton({ hidden, phone }) {
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow skeleton-ghost skeleton-ghost--text">Portfolio</p>
           <div className="hero-title skeleton-ghost skeleton-ghost--text">Zeeshan Kashif</div>
-          <p className="hero-sub skeleton-ghost skeleton-ghost--text">&quot; I DEVELOPE TO DOMINATE &quot;</p>
+          <p className="hero-sub skeleton-ghost skeleton-ghost--text">&quot; I DEVELOP TO DOMINATE &quot;</p>
           <div className="hero-ctas">
             <span className="pill pill--solid skeleton-ghost">Experience</span>
             <span className="pill pill--solid skeleton-ghost">Projects</span>
@@ -1786,7 +1786,7 @@ function App() {
                 <div className="hero-copy">
                   <p className="eyebrow hero-eyebrow">Portfolio</p>
                   <h1 className="hero-title">Zeeshan Kashif</h1>
-                  <p className="hero-sub">&quot;  I DEVELOPE TO DOMINATE &quot;</p>
+                  <p className="hero-sub">&quot;  I DEVELOP TO DOMINATE &quot;</p>
                   <div className="hero-ctas">
                     <button type="button" className="pill pill--solid" onClick={() => scrollToId('experience')}>Experience</button>
                     <button type="button" className="pill pill--solid" onClick={() => scrollToId('projects')}>Projects</button>
